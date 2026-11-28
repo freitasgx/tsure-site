@@ -20,7 +20,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Lato:wght@400;700&display=optional" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Lato:wght@400;700&display=optional" rel="stylesheet"></noscript>
 <style>
   :root{
-    --bg:#F7F3EA; --card:#FFFDF8; --ink:#1A1A1A; --muted:#6E6A60; --line:#E4DACA; --sand:#D9C4A6; --caramel:#A8703F;
+    --bg:#F7F3EA; --card:#FFFDF8; --ink:#1A1A1A; --muted:#575349; --line:#E4DACA; --sand:#D9C4A6; --caramel:#A8703F;
     --accent:#5B6B4A; --accent-soft:#E6E9DE; --wa:#5B6B4A;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -212,7 +212,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 .offer3 b{font-size:22px;background:#fff;color:#A8703F;border-radius:999px;padding:2px 12px}
 .offer3 small{font-weight:500;font-size:13px;opacity:.95;width:100%}
 @media(max-width:699px){.offer3{margin:4px 12px 6px;font-size:15px}.offer3 b{font-size:19px}}
-.card .p3{font-size:12px;font-weight:700;color:#A8703F}
+.card .p3{font-size:12px;font-weight:700;color:#8A5A2E}
 .promo-note{font-size:14px!important;font-weight:700;color:#fff!important;background:#A8703F;border-radius:10px;padding:8px 10px}
 .promo-note:empty{display:none}
 .rec-promo{background:#A8703F!important;color:#fff!important;font-weight:600}
@@ -233,7 +233,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
   </div>
 </header>
 
-<section class="promo"><picture><source media="(max-width:699px)" srcset="img/banner-celular-c6d5ae.webp" width="720" height="894"><img src="img/banner-desktop-c49be5.webp" width="1600" height="893" fetchpriority="high" decoding="async" alt="Preço especial de lançamento: R$ 79,90 cada ou R$ 69,90 cada levando 3 ou mais"></picture></section>
+<section class="promo" aria-label="Promoção de lançamento"><picture><source media="(max-width:699px)" srcset="img/banner-celular-c6d5ae.webp" width="720" height="894"><img src="img/banner-desktop-c49be5.webp" width="1600" height="893" fetchpriority="high" decoding="async" alt="Preço especial de lançamento: R$ 79,90 cada ou R$ 69,90 cada levando 3 ou mais"></picture></section>
 
 <nav class="filters" id="filters"></nav>
 <div class="shop">
@@ -261,9 +261,9 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
   <button class="ghost" onclick="closeAll()">Continuar olhando</button>
 </div>
 
-<div class="sheet modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="sheet modal" id="modal" role="dialog" aria-modal="true" aria-label="Detalhes da estampa"></div>
 
-<aside class="sheet drawer" id="drawer" role="dialog" aria-modal="true">
+<div class="sheet drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Sua sacola">
   <div class="dh"><h2>Sua sacola</h2><button class="close" style="position:static" onclick="closeAll()" aria-label="Fechar">×</button></div>
   <div class="items" id="items"></div>
   <div class="df" id="df">
@@ -281,7 +281,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
     <a id="wa2" href="#" target="_blank" rel="noopener" style="text-align:center;font-size:13px;color:var(--muted);text-decoration:underline">Não abriu a conversa? Toque aqui para tentar de novo</a>
     <button class="ghost" onclick="backToCart()">Voltar e editar</button>
   </div>
-</aside>
+</div>
 
 <div class="toast" id="toast"></div>
 
