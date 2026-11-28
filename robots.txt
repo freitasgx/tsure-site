@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://usetsure.com.br/sitemap.xml
