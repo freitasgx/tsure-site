@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-855QQ51LF4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-855QQ51LF4');
+function ga(ev,p){try{if(location.hostname.indexOf("usetsure")>-1)gtag('event',ev,p)}catch(e){}}
+function gaItem(id,q){const p=(typeof PRODUCTS!=="undefined"&&PRODUCTS.find(x=>x.id===id))||{};return {item_id:p.ref||id,item_name:p.name,item_category:p.cat,price:79.9,quantity:q||1}}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a)return;const n=(typeof cart!=="undefined")?cart.reduce((s,i)=>s+i.qty,0):0;ga("begin_checkout",{currency:"BRL",value:n?n*UP():0,items:n?cart.map(i=>gaItem(i.id,i.qty)):[]});ga("whatsapp_click",{link_id:a.id||""})},true);
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TSURE · Catálogo de Camisetas</title>
@@ -448,7 +454,7 @@ function renderGrid(){
 let sel = {id:null,size:null,qty:1};
 function openProduct(id){
   const p = PRODUCTS.find(x=>x.id===id);
-  sel = {id, fit:null, size:null, qty:1}; curImg=0;
+  sel = {id, fit:null, size:null, qty:1}; curImg=0; ga("view_item",{currency:"BRL",items:[gaItem(id)]});
   $("modal").innerHTML = `
     <div class="pm-bar"><button class="pm-back" onclick="closeAll()" aria-label="Voltar ao catálogo">← Voltar</button><button class="pm-x" onclick="closeAll()" aria-label="Fechar">×</button></div>
     <div class="pm">
@@ -483,7 +489,7 @@ function addToCart(){
   if(!sel.fit){ $("hint").textContent="Escolha a modelagem: Baby tee ou camiseta tradicional."; return; }
   if(!sel.size){ $("hint").textContent="Escolha um tamanho para continuar."; return; }
   const ex = cart.find(i=>i.id===sel.id && i.size===sel.size && i.fit===sel.fit);
-  ex ? ex.qty+=sel.qty : cart.push({...sel});
+  ex ? ex.qty+=sel.qty : cart.push({...sel}); ga("add_to_cart",{currency:"BRL",items:[gaItem(sel.id,sel.qty)]});
   save(); renderCart(); closeAll(); toast("Adicionado à sacola ✓");
 }
 
