@@ -5,7 +5,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-855QQ51LF4');
 function ga(ev,p){try{if(location.hostname.indexOf("usetsure")>-1)gtag('event',ev,p)}catch(e){}}
 function gaItem(id,q){const p=(typeof PRODUCTS!=="undefined"&&PRODUCTS.find(x=>x.id===id))||{};return {item_id:p.ref||id,item_name:p.name,item_category:p.cat,price:79.9,quantity:q||1}}
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a)return;const n=(typeof cart!=="undefined")?cart.reduce((s,i)=>s+i.qty,0):0;ga("begin_checkout",{currency:"BRL",value:n?n*UP():0,items:n?cart.map(i=>gaItem(i.id,i.qty)):[]});ga("whatsapp_click",{link_id:a.id||""})},true);
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a)return;const n=(typeof cart!=="undefined")?cart.reduce((s,i)=>s+i.qty,0):0;const v=n?+(n*UP()).toFixed(2):0,it=n?cart.map(i=>gaItem(i.id,i.qty)):[];if(n&&(a.id==="wa"||a.id==="wa2")){ga("pedido_whatsapp",{currency:"BRL",value:v,pecas:n,pedido:String(orderId||"")});ga("purchase",{transaction_id:String(orderId||Date.now()),currency:"BRL",value:v,items:it})}else ga("contato_whatsapp",{link_id:a.id||""})},true);
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -540,6 +540,7 @@ function buildMessage(c){
 function review(){
   const c=customer();
   if(!orderId) orderId=newOrderId();
+  { const n0=cart.reduce((a,i)=>a+i.qty,0); ga("begin_checkout",{currency:"BRL",value:+(n0*UP()).toFixed(2),items:cart.map(i=>gaItem(i.id,i.qty))}); }
   const n = cart.reduce((a,i)=>a+i.qty,0);
   const esc = s=>s.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
   $("rv").innerHTML = `<div class="rcard">
@@ -563,7 +564,7 @@ function backToCart(){
 function sent(){ try{sessionStorage.setItem("tsure_sent","1")}catch(e){} setTimeout(()=>toast("Pedido aberto no WhatsApp ✓"),300); }
 
 function show(id){ if(id==="modal"||id==="drawer"||id==="side"){ try{ if(!history.state||!history.state.sheet) history.pushState({sheet:1},""); }catch(e){} } $("overlay").classList.add("show"); $(id).classList.add("show"); document.body.style.overflow="hidden"; }
-function openCart(){ backToCart(); show("drawer"); }
+function openCart(){ backToCart(); show("drawer"); if(cart.length) ga("view_cart",{currency:"BRL",value:+(cart.reduce((a,i)=>a+i.qty,0)*UP()).toFixed(2),items:cart.map(i=>gaItem(i.id,i.qty))}); }
 function closeAll(){ ["overlay","modal","drawer","rec","side"].forEach(i=>$(i).classList.remove("show")); document.body.style.overflow=""; }
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeAll(); });
 function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),1800); }
