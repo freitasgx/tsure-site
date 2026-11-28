@@ -17,7 +17,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <meta property="og:title" content="TSURE · Camisetas estampadas"><meta property="og:description" content="Estampas exclusivas de pets, ursinhos e mais. Leve 3 por R$ 69,90 cada.">
 <meta property="og:image" content="https://usetsure.com.br/banner-desktop-verao.jpg"><meta property="og:locale" content="pt_BR">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Lato:wght@400;700&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <style>
   :root{
     --bg:#F7F3EA; --card:#FFFDF8; --ink:#1A1A1A; --muted:#6E6A60; --line:#E4DACA; --sand:#D9C4A6; --caramel:#A8703F;
@@ -130,7 +130,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
   .float.show{display:block}
   @media(min-width:700px){.float{display:none!important}}
   .promo{max-width:1200px;margin:20px auto 18px;padding:22px 20px;margin-left:max(20px,calc((100% - 1200px)/2));margin-right:max(20px,calc((100% - 1200px)/2));border-radius:18px;overflow:hidden;padding:0}
-  .promo img{display:block;width:100%;height:auto}
+  .promo img{display:block;width:100%;height:auto;aspect-ratio:1800/1005}@media(max-width:699px){.promo img{aspect-ratio:900/1117}}
   .promo-tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85;margin-bottom:10px}
   .promo-row{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
   .promo-big{display:block;font-family:Montserrat,sans-serif;font-size:28px;font-weight:600}
@@ -226,7 +226,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 
 <header>
   <div class="bar">
-    <img class="logo" src="img/logo-095b26.webp" width="300" height="80" fetchpriority="high" alt="TSURE">
+    <img class="logo" src="img/logo-095b26.webp" width="400" height="181" fetchpriority="high" alt="TSURE">
     <button class="cart-btn" onclick="openCart()" aria-label="Abrir sacola">
       Sacola <span class="count" id="count">0</span>
     </button>
@@ -447,7 +447,7 @@ function renderGrid(){
   if(!list.length){ $("grid").innerHTML=`<div class="empty" style="grid-column:1/-1">Nenhuma estampa com esse filtro.<br><button class="ghost" style="width:auto;margin-top:12px" onclick="clearFilters()">Limpar filtros</button></div>`; return; }
   $("grid").innerHTML = list.map((p,i)=>`
     <button class="card" onclick="openProduct('${p.id}')">
-      <div class="gal"><img src="${p.img}" alt="Camiseta ${p.name}" width="560" height="700" loading="${i<4?'eager':'lazy'}" decoding="async">${p.back?`<span class="badge">Frente e costas</span>`:(p.imgs.length>1?`<span class="badge">${p.imgs.length} fotos</span>`:"")}${p.color!=="Off White"?`<span class="badge dark">${p.color}</span>`:""}</div>
+      <div class="gal"><img src="${p.img}" srcset="${p.img.replace('.webp','-sm.webp')} 320w, ${p.img} 560w" sizes="(max-width:699px) 48vw, 360px" alt="Camiseta ${p.name}" width="560" height="700" loading="${i<4?'eager':'lazy'}" decoding="async">${p.back?`<span class="badge">Frente e costas</span>`:(p.imgs.length>1?`<span class="badge">${p.imgs.length} fotos</span>`:"")}${p.color!=="Off White"?`<span class="badge dark">${p.color}</span>`:""}</div>
       <div class="info">
         <span class="tag">${p.ref} · ${p.cat}</span>
         <h3>${p.name}</h3>
