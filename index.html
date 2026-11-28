@@ -473,11 +473,11 @@ function openProduct(id){
       <div class="body">
         <div><div class="label">Ref. ${p.ref} · ${p.color}</div><h2>${p.name}</h2></div>
         <div class="price">${brl(PRICE)}</div>
-        <div><div class="label">Modelagem</div>
-          <div class="sizes">${FITS.map(f=>`<button class="size fit" data-f="${f}" onclick="pickFit('${f}')">${f}</button>`).join("")}</div>
-        </div>
         <div><div class="label">Tamanho</div>
           <div class="sizes">${SIZES.map(s=>`<button class="size" data-s="${s}" onclick="pickSize('${s}')">${s}</button>`).join("")}</div>
+        </div>
+        <div><div class="label">Modelagem</div>
+          <div class="sizes">${FITS.map(f=>`<button class="size fit" data-f="${f}" onclick="pickFit('${f}')">${f}</button>`).join("")}</div>
         </div>
         <div><div class="label">Quantidade</div>
           <div class="qty"><button onclick="chQty(-1)">−</button><span id="mq">1</span><button onclick="chQty(1)">+</button></div>
@@ -495,8 +495,8 @@ function pickFit(f){ sel.fit=f; document.querySelectorAll(".fit").forEach(b=>b.c
 function pickSize(s){ sel.size=s; document.querySelectorAll(".size:not(.fit)").forEach(b=>b.classList.toggle("on",b.dataset.s===s)); $("hint").textContent=""; }
 function chQty(d){ sel.qty=Math.max(1,sel.qty+d); $("mq").textContent=sel.qty; }
 function addToCart(){
-  if(!sel.fit){ $("hint").textContent="Escolha a modelagem: Baby tee ou camiseta tradicional."; return; }
   if(!sel.size){ $("hint").textContent="Escolha um tamanho para continuar."; return; }
+  if(!sel.fit){ $("hint").textContent="Escolha a modelagem: Baby tee ou camiseta tradicional."; return; }
   const ex = cart.find(i=>i.id===sel.id && i.size===sel.size && i.fit===sel.fit);
   ex ? ex.qty+=sel.qty : cart.push({...sel}); ga("add_to_cart",{currency:"BRL",items:[gaItem(sel.id,sel.qty)]});
   save(); renderCart(); closeAll(); toast("Adicionado à sacola ✓");
