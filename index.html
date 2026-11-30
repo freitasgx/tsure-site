@@ -495,7 +495,7 @@ function openProduct(id){
   show("modal");
 }
 let curImg=0;
-function pickImg(b,k){ curImg=k; const p=PRODUCTS.find(x=>x.id===sel.id); $("mainimg").src=p.imgs[k]; document.querySelectorAll(".thumbs button").forEach(x=>x.classList.toggle("on",x===b)); }
+function pickImg(b,k){ curImg=k; const p=PRODUCTS.find(x=>x.id===sel.id); if(p.colors&&p.colors[k]){ return pickColor(k); } $("mainimg").src=p.imgs[k]; document.querySelectorAll(".thumbs button").forEach(x=>x.classList.toggle("on",x===b)); }
 function pickFit(f){ sel.fit=f; document.querySelectorAll(".fit").forEach(b=>b.classList.toggle("on",b.dataset.f===f)); $("hint").textContent=""; }
 function pickColor(k){ const p=PRODUCTS.find(x=>x.id===sel.id); sel.color=p.colors[k]; curImg=k; $("mainimg").src=p.imgs[k]; document.querySelectorAll(".col").forEach((b,j)=>b.classList.toggle("on",j===k)); document.querySelectorAll(".thumbs button").forEach((b,j)=>b.classList.toggle("on",j===k)); }
 function pickSize(s){ sel.size=s; document.querySelectorAll(".size:not(.fit):not(.col)").forEach(b=>b.classList.toggle("on",b.dataset.s===s)); $("hint").textContent=""; }
