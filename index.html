@@ -295,7 +295,7 @@ const WHATSAPP_ALT = "554791992838"; // alternativa, usada no link "Não abriu?"
 const PRICE = 79.90;
 const PRICE3 = 69.90;
 function UP(){ return cart.reduce((a,i)=>a+i.qty,0)>=3 ? PRICE3 : PRICE; }
-const SIZES = ["PP","P","M","G","GG","XG"];
+const SIZES = ["PP","P","M","G","GG"];
 const FITS = ["Baby tee","Camiseta tradicional"];
 const DETAILS = [
   "Estampa com cores vivas e toque macio",
@@ -481,9 +481,6 @@ function openProduct(id){
         <div><div class="label">Tamanho</div>
           <div class="sizes">${SIZES.map(s=>`<button class="size" data-s="${s}" onclick="pickSize('${s}')">${s}</button>`).join("")}</div>
         </div>
-        <div><div class="label">Modelagem</div>
-          <div class="sizes">${FITS.map(f=>`<button class="size fit" data-f="${f}" onclick="pickFit('${f}')">${f}</button>`).join("")}</div>
-        </div>
         <div><div class="label">Quantidade</div>
           <div class="qty"><button onclick="chQty(-1)">−</button><span id="mq">1</span><button onclick="chQty(1)">+</button></div>
         </div>
@@ -502,7 +499,6 @@ function pickSize(s){ sel.size=s; document.querySelectorAll(".size:not(.fit):not
 function chQty(d){ sel.qty=Math.max(1,sel.qty+d); $("mq").textContent=sel.qty; }
 function addToCart(){
   if(!sel.size){ $("hint").textContent="Escolha um tamanho para continuar."; return; }
-  if(!sel.fit){ $("hint").textContent="Escolha a modelagem: Baby tee ou camiseta tradicional."; return; }
   const ex = cart.find(i=>i.id===sel.id && i.size===sel.size && i.fit===sel.fit && i.color===sel.color);
   ex ? ex.qty+=sel.qty : cart.push({...sel}); ga("add_to_cart",{currency:"BRL",items:[gaItem(sel.id,sel.qty)]});
   save(); renderCart(); closeAll(); toast("Adicionado à sacola ✓");
@@ -518,7 +514,7 @@ function renderCart(){
   $("items").innerHTML = cart.length ? cart.map((i,k)=>{
     const p = PRODUCTS.find(x=>x.id===i.id);
     return `<div class="item"><img src="${p.img}" alt="">
-      <div class="meta"><b>${p.name}</b><small>Ref. ${p.ref} · ${i.fit||"Camiseta tradicional"}<br>Tam. ${i.size} · ${i.color||p.color}</small>
+      <div class="meta"><b>${p.name}</b><small>Ref. ${p.ref}<br>Tam. ${i.size} · ${i.color||p.color}</small>
         <div class="row"><div class="qty"><button onclick="cq(${k},-1)">−</button><span>${i.qty}</span><button onclick="cq(${k},1)">+</button></div>
         <span>${brl(i.qty*UP())}</span></div>
         <button class="rm" style="align-self:flex-start" onclick="rm(${k})">Remover</button>
@@ -547,7 +543,7 @@ function buildMessage(c){
   m += `Pedido nº ${orderId}\nData: ${date}\n\n`;
   m += `*ITENS*\n`;
   cart.forEach((i,k)=>{ const p=PRODUCTS.find(x=>x.id===i.id);
-    m += `${k+1}) *${p.ref}* — ${p.name}\n    ${i.fit||"Camiseta tradicional"} · Tam. ${i.size} · ${i.color||p.color} · Qtd ${i.qty} · ${brl(i.qty*UP())}\n`; });
+    m += `${k+1}) *${p.ref}* — ${p.name}\n    Tam. ${i.size} · ${i.color||p.color} · Qtd ${i.qty} · ${brl(i.qty*UP())}\n`; });
   m += `\n*RESUMO*\nPeças: ${n}\nSubtotal: ${brl(n*UP())}${n>=3?" (preço de lançamento: 3+ peças a R$ 69,90 cada)":""}\nFrete: a combinar\nPagamento: a combinar pelo WhatsApp\n*Total dos produtos: ${brl(n*UP())}*\n\n`;
   m += `\nAguardo a confirmação do pedido e do frete 😊`;
   return m;
@@ -560,7 +556,7 @@ function review(){
   const esc = s=>s.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
   $("rv").innerHTML = `<div class="rcard">
     <h4>Resumo do pedido</h4><div class="sub">Pedido nº ${orderId} · ${new Date().toLocaleDateString("pt-BR")}</div>
-    ${cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `<div class="rline"><div>${i.qty}x ${p.name}<small>Ref. ${p.ref} · ${i.fit||"Camiseta tradicional"}<br>Tam. ${i.size} · ${i.color||p.color}</small></div><div>${brl(i.qty*UP())}</div></div>`}).join("")}
+    ${cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `<div class="rline"><div>${i.qty}x ${p.name}<small>Ref. ${p.ref}<br>Tam. ${i.size} · ${i.color||p.color}</small></div><div>${brl(i.qty*UP())}</div></div>`}).join("")}
     <div class="rtot"><span>Total (${n} ${n===1?'peça':'peças'})</span><span>${brl(n*UP())}</span></div>
     <div class="sub" style="margin:4px 0 0">Frete a combinar pelo WhatsApp<br>Pagamento a combinar pelo WhatsApp</div>
   </div>
