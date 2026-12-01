@@ -298,7 +298,6 @@ function UP(){ return cart.reduce((a,i)=>a+i.qty,0)>=3 ? PRICE3 : PRICE; }
 const SIZES = ["P","M","G","GG"];
 const FITS = ["Baby tee","Camiseta tradicional"];
 const DETAILS = [
-  "Estampa com cores vivas e toque macio",
   "Modelagem baby look em algodão peruano",
   "Composição: 96% algodão e 4% elastano",
   "Consulte a disponibilidade de cores: off white, amarelo manteiga, azul claro, rosa claro e preto",
@@ -391,7 +390,7 @@ const PRODUCTS = [
   {ref:"TSR-MED-12", id:"capri-aragosta", name:"Capri Aragosta", cat:"Mediterrâneo", color:"Off White", imgs:["img/capri-aragosta-0-286b92.webp"]},
   {ref:"TSR-MED-13", id:"citrus", name:"Citrus", cat:"Mediterrâneo", color:"Off White", imgs:["img/citrus-0-5b551b.webp"]},
   {ref:"TSR-MED-14", id:"ganso-limoes", name:"Ganso Limões", cat:"Mediterrâneo", color:"Off White", imgs:["img/ganso-limoes-0-e189ca.webp"]},
-  {ref:"TSR-PET-54", id:"dalmata-boina", name:"Dálmata Boina Rosa", cat:"Pets", color:"Preto ou Off White", colors:["Preto","Off White"], imgs:["img/dalmata-boina-0-4d9ea5.webp","img/dalmata-boina-1-794c8d.webp"]},
+  {ref:"TSR-PET-54", id:"dalmata-boina", name:"Dálmata Boina Rosa", cat:"Pets", color:"Preto ou Off White", imgs:["img/dalmata-boina-0-4d9ea5.webp","img/dalmata-boina-1-794c8d.webp"]},
 ];
 PRODUCTS.forEach(p=>p.img=p.imgs[0]);
 /* ======================================= */
@@ -478,7 +477,6 @@ function openProduct(id){
       <div class="body">
         <div><div class="label">Ref. ${p.ref}</div><h2>${p.name}</h2></div>
         <div class="price">${brl(PRICE)}</div>
-        ${p.colors?`<div><div class="label">Cor</div><div class="sizes">${p.colors.map((c,k)=>`<button class="size col${k?"":" on"}" data-c="${c}" onclick="pickColor(${k})">${c}</button>`).join("")}</div></div>`:""}
         <div><div class="label">Tamanho</div>
           <div class="sizes">${SIZES.map(s=>`<button class="size" data-s="${s}" onclick="pickSize('${s}')">${s}</button>`).join("")}</div>
         </div>
