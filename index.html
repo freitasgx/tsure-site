@@ -301,6 +301,7 @@ const DETAILS = [
   "Estampa com cores vivas e toque macio",
   "Modelagem baby look em algodão peruano",
   "Composição: 96% algodão e 4% elastano",
+  "Consulte a disponibilidade de cores: off white, amarelo manteiga, azul claro, rosa claro e preto",
   "Produzida sob encomenda"
 ];
 const PRODUCTS = [
@@ -475,7 +476,7 @@ function openProduct(id){
         ${p.imgs.length>1?`<div class="thumbs">${p.imgs.map((s,k)=>`<button class="${k?'':'on'}" onclick="pickImg(this,${k})"><img src="${s}" alt=""></button>`).join("")}</div><div class="badge">${p.imgs.length} fotos</div>`:""}
       </div>
       <div class="body">
-        <div><div class="label">Ref. ${p.ref} · ${p.color}</div><h2>${p.name}</h2></div>
+        <div><div class="label">Ref. ${p.ref}</div><h2>${p.name}</h2></div>
         <div class="price">${brl(PRICE)}</div>
         ${p.colors?`<div><div class="label">Cor</div><div class="sizes">${p.colors.map((c,k)=>`<button class="size col${k?"":" on"}" data-c="${c}" onclick="pickColor(${k})">${c}</button>`).join("")}</div></div>`:""}
         <div><div class="label">Tamanho</div>
