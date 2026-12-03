@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=G-855QQ51LF4";document.head.appendChild(s)},1500)})</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-855QQ51LF4');
+function ga(ev,p){try{if(location.hostname.indexOf("usetsure")>-1)gtag('event',ev,p)}catch(e){}}
+function gaItem(id,q){const p=(typeof PRODUCTS!=="undefined"&&PRODUCTS.find(x=>x.id===id))||{};return {item_id:p.ref||id,item_name:p.name,item_category:p.cat,price:79.9,quantity:q||1}}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a)return;const n=(typeof cart!=="undefined")?cart.reduce((s,i)=>s+i.qty,0):0;const v=n?+(n*UP()).toFixed(2):0,it=n?cart.map(i=>gaItem(i.id,i.qty)):[];if(n&&(a.id==="wa"||a.id==="wa2")){ga("pedido_whatsapp",{currency:"BRL",value:v,pecas:n,pedido:String(orderId||"")});ga("purchase",{transaction_id:String(orderId||Date.now()),currency:"BRL",value:v,items:it})}else ga("contato_whatsapp",{link_id:a.id||""})},true);
+</script>
+<meta charset="UTF-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chihuahua Poá · Camiseta TSURE</title>
+<meta name="description" content="Camiseta Chihuahua Poá (TSR-PET-13) da TSURE: baby look em algodão peruano, 96% algodão e 4% elastano, do P ao GG. R$ 79,90 ou leve 3 por R$ 69,90 cada.">
+<link rel="preload" as="image" href="img/banner-celular-1080-bb2101.webp" media="(max-width:699px)" fetchpriority="high"><link rel="preload" as="image" href="img/banner-desktop-2400-4ce3f3.webp" media="(min-width:700px)" fetchpriority="high">
+<link rel="canonical" href="https://usetsure.com.br/produto/chihuahua-poa/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://usetsure.com.br/produto/chihuahua-poa/">
+<meta property="og:title" content="Chihuahua Poá · Camiseta TSURE"><meta property="og:description" content="Camiseta Chihuahua Poá (TSR-PET-13) da TSURE: baby look em algodão peruano, 96% algodão e 4% elastano, do P ao GG. R$ 79,90 ou leve 3 por R$ 69,90 cada.">
+<meta property="og:image" content="https://usetsure.com.br/zoom/chihuahua-poa.jpg"><meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Lato:wght@400;700&display=optional" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Lato:wght@400;700&display=optional" rel="stylesheet"></noscript>
+<style>
+  :root{
+    --bg:#F7F3EA; --card:#FFFDF8; --ink:#1A1A1A; --muted:#575349; --line:#E4DACA; --sand:#D9C4A6; --caramel:#A8703F;
+    --accent:#5B6B4A; --accent-soft:#E6E9DE; --wa:#5B6B4A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Lato,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .serif{font-family:Montserrat,sans-serif}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(246,241,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+  .logo{height:46px;width:auto;display:block}@media(max-width:699px){.logo{height:36px}}
+  .cart-btn{position:relative;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:14px}
+  .cart-btn .count{background:#fff;color:var(--ink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:600;padding:0 6px}
+
+  .hero{max-width:1100px;margin:0 auto;padding:36px 20px 8px}
+  .hero-logo{width:64px;height:auto;display:block;margin-bottom:22px}
+  .hero h1{font-family:Montserrat,sans-serif;font-weight:300;letter-spacing:0;font-size:clamp(30px,6vw,48px);line-height:1.08;max-width:640px}
+  .hero h1 em{color:var(--accent);font-style:normal}
+  .hero p{color:var(--muted);margin-top:12px;max-width:520px;line-height:1.55}
+  .perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .perks span{font-size:12.5px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted)}
+
+  .filters{max-width:1100px;margin:0 auto;padding:22px 20px 6px;display:flex;gap:8px;overflow-x:auto}
+  .chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;white-space:nowrap}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .grid{max-width:1100px;margin:0 auto;padding:14px 20px 120px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}}
+  .card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;text-align:left;transition:transform .2s, box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(43,36,32,.08)}
+  .card .gal{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:var(--line)}.card .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.card{height:auto;min-height:0;min-width:0;width:100%}
+  .card .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .card .tag{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+  .card h3{font-family:Montserrat,sans-serif;font-weight:400;font-size:17px;line-height:1.2}
+  .card .price{font-weight:600;margin-top:auto;padding-top:6px}
+  .card .add{margin-top:10px;padding:10px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:13.5px;text-align:center}
+
+  /* overlay + sheets */
+  .overlay{position:fixed;inset:0;background:rgba(30,24,20,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;z-index:50;background:var(--card);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .modal{left:50%;bottom:0;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;transform:translate(-50%,105%)}
+  .modal.show{transform:translate(-50%,0)}
+  @media(min-width:800px){.modal{top:50%;bottom:auto;border-radius:22px;transform:translate(-50%,-40%);opacity:0;pointer-events:none}.modal.show{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
+  .pm{display:grid;grid-template-columns:1fr}
+  @media(min-width:800px){.pm{grid-template-columns:1fr 1fr}}
+  .pm img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+  .pm .body{padding:22px 22px 26px;display:flex;flex-direction:column;gap:14px}
+  .close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,253,248,.95);font-size:20px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+  .pm h2{font-family:Montserrat,sans-serif;font-weight:300;font-size:26px;line-height:1.15}
+  .pm .price{font-size:22px;font-weight:600}
+  .label{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .sizes{display:flex;flex-wrap:wrap;gap:8px}
+  .size{min-width:50px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-weight:500;background:#fff}
+  .size.on{border-color:var(--ink);background:var(--ink);color:#fff}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .qty button{width:40px;height:40px;font-size:18px}
+  .qty span{min-width:28px;text-align:center;font-weight:600}
+  .details{font-size:14px;color:var(--muted);line-height:1.6}
+  .details li{margin-left:18px}
+  .primary{padding:15px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;width:100%}
+  .primary:disabled{opacity:.4;cursor:not-allowed}
+  .hint{font-size:13px;color:var(--accent);min-height:18px}
+
+  .drawer{top:0;right:0;height:100%;width:100%;max-width:420px;transform:translateX(105%);display:flex;flex-direction:column}
+  .drawer.show{transform:translateX(0)}
+  .dh{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  .dh h2{font-family:Montserrat,sans-serif;font-weight:300;font-size:24px}
+  .items{flex:1;overflow:auto;padding:8px 20px}
+  .item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .item img{width:68px;height:85px;object-fit:cover;border-radius:8px}
+  .item .meta{flex:1;display:flex;flex-direction:column;gap:3px;font-size:14px}
+  .item .meta b{font-family:Montserrat,sans-serif;font-weight:400;font-size:16px}
+  .item .meta small{color:var(--muted)}
+  .item .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+  .item .qty button{width:32px;height:32px}
+  .rm{font-size:12.5px;color:var(--muted);text-decoration:underline}
+  .empty{text-align:center;color:var(--muted);padding:60px 20px;line-height:1.6}
+  .df{padding:16px 20px 22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:var(--card)}
+  .df input,.df textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff}
+  .df textarea{resize:none;height:60px}
+  .total{display:flex;justify-content:space-between;font-size:17px;font-weight:600}
+  .wa{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:12px;background:var(--wa);color:#fff;font-weight:600;text-decoration:none}
+  .wa.off{opacity:.4;pointer-events:none}
+
+  .df select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ghost{padding:13px;border-radius:12px;border:1px solid var(--line);font-weight:500;width:100%}
+  .review{flex:1;overflow:auto;padding:18px 20px}
+  .rcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;line-height:1.55}
+  .rcard h4{font-family:Montserrat,sans-serif;font-weight:400;font-size:18px;margin-bottom:2px}
+  .rcard .sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+  .rline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .rline small{display:block;color:var(--muted)}
+  .rsec{margin-top:14px}
+  .rsec .label{margin-bottom:4px}
+  .rtot{display:flex;justify-content:space-between;font-weight:600;font-size:16px;padding-top:10px}
+  .gal{position:relative}
+  .badge{position:absolute;left:10px;top:10px;background:rgba(255,253,248,.92);color:var(--ink);font-size:11px;font-weight:600;padding:5px 9px;border-radius:999px}
+  .badge.dark{left:auto;right:10px;background:var(--ink);color:#fff}
+  .thumbs{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}
+  .thumbs button{width:56px;height:70px;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.7);padding:0}
+  .thumbs button.on{border-color:var(--ink)}
+  .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;z-index:60;transition:transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .toast.show{transform:translate(-50%,0)}
+  .float{position:fixed;left:20px;right:20px;bottom:18px;z-index:30;display:none}
+  .float.show{display:block}
+  @media(min-width:700px){.float{display:none!important}}
+  .promo{max-width:1200px;margin:20px auto 18px;padding:22px 20px;margin-left:max(20px,calc((100% - 1200px)/2));margin-right:max(20px,calc((100% - 1200px)/2));border-radius:18px;overflow:hidden;padding:0}
+  .promo img{display:block;width:100%;height:auto;aspect-ratio:4096/2286}@media(max-width:699px){.promo img{aspect-ratio:3300/4096}}
+  .promo-tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+  .promo-row{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
+  .promo-big{display:block;font-family:Montserrat,sans-serif;font-size:28px;font-weight:500}
+  .promo-sm{display:block;font-size:13px;opacity:.85;margin-top:2px}
+  .promo-sep{font-style:italic;opacity:.75}
+  .promo-note{font-size:12.5px;color:var(--accent);text-align:center}
+  @media(max-width:699px){
+    .promo{margin:12px 12px 6px!important;border-radius:14px}
+    .filters{padding:14px 12px 4px;scrollbar-width:none}
+    .filters::-webkit-scrollbar{display:none}
+    .chip{padding:8px 14px;font-size:13.5px}
+    .grid{padding:10px 12px 110px;gap:10px}
+    .card{border-radius:12px}
+    .card h3{font-size:15px}
+    .card .tag{font-size:10px;letter-spacing:.8px}
+    .card .add{padding:9px;font-size:13px}
+    .pm h2{font-size:22px}
+    .size{min-width:0;flex:1 1 auto;padding:12px 10px}
+    .primary,.wa{padding:16px}
+    .drawer{max-width:none}
+    .df input,.df textarea,.df select{font-size:16px}
+  }
+  .rec{position:fixed;z-index:55;left:50%;top:50%;width:calc(100% - 32px);max-width:400px;background:var(--card);border-radius:20px;padding:26px 22px 20px;text-align:center;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.25s;display:flex;flex-direction:column;gap:10px}
+  .rec.show{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .rec .close{position:absolute;right:12px;top:10px}
+  .rec-tag{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
+  .rec h3{font-family:Montserrat,sans-serif;font-weight:500;font-size:22px}
+  .rec p{color:var(--muted);font-size:14px;line-height:1.5}
+  .rec-imgs{display:flex;justify-content:center;gap:8px;margin:4px 0}
+  .rec-imgs img{width:64px;height:80px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .rec-promo{background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:10px;font-size:13.5px}
+  .zoom-btn{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:999px;background:rgba(255,253,248,.92);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:zoom-in;z-index:2}
+  .zoom{position:fixed;inset:0;z-index:70;background:#F7F3EA;display:none}
+  .zoom.show{display:block}
+  .zoom-stage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:zoom-out}
+  .zoom-stage img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
+  .zoom-x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:999px;background:var(--ink);color:#fff;font-size:26px;line-height:1}
+  .zoom-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(26,26,26,.75);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+  .pm-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin-bottom:-60px;pointer-events:none}
+  .pm-bar button{pointer-events:auto;background:rgba(255,253,248,.95);box-shadow:0 2px 10px rgba(0,0,0,.15);color:var(--ink);font-weight:600}
+  .pm-back{padding:10px 16px;border-radius:999px;font-size:14px}
+  .pm-x{width:42px;height:42px;border-radius:50%;font-size:24px;line-height:1;display:grid;place-items:center}
+  .filters{position:sticky;top:var(--hh,64px);z-index:15;background:var(--bg);scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;scroll-snap-align:center;transition:background .15s,color .15s}
+  .chip .ci{font-size:14px;line-height:1}
+  .chip .cn{font-size:11px;font-weight:600;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--line);color:var(--muted);display:inline-grid;place-items:center}
+  .chip.on .cn{background:rgba(255,255,255,.22);color:#fff}
+  .filters-wrap{position:relative}
+  @media(max-width:699px){
+    .filters{padding:10px 12px 10px;border-bottom:1px solid var(--line);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
+    .chip{padding:10px 14px;min-height:42px}
+  }
+  .shop{max-width:1200px;margin:0 auto}
+  .side{background:var(--card)}
+  .side-hd{display:flex;justify-content:space-between;align-items:center;padding:0 0 10px}
+  .side-hd b{font-family:Montserrat,sans-serif;font-weight:500;font-size:18px}
+  .side-x{width:36px;height:36px;border-radius:50%;font-size:22px;background:var(--bg)}
+  .side-sec{padding:12px 0;border-top:1px solid var(--line)}
+  .opt{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:14.5px;cursor:pointer}
+  .opt input{width:18px;height:18px;accent-color:var(--ink);flex:0 0 auto}
+  .opt span{flex:1}
+  .opt em{font-style:normal;font-size:12px;color:var(--muted)}
+  .side-ft{display:flex;flex-direction:column;gap:8px;padding-top:12px}
+  @media(min-width:900px){
+    .shop{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;padding:0 20px}
+    .shop .grid{max-width:none;padding-left:0;padding-right:0}
+    .side{position:sticky;top:calc(var(--hh,64px) + 74px);align-self:start;max-height:calc(100vh - var(--hh,64px) - 90px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:16px;margin-top:14px}
+    .side-x,.side-go,.fbtn{display:none!important}
+  }
+  @media(max-width:899px){
+    .side{position:fixed;left:0;right:0;bottom:0;z-index:50;max-height:85vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 22px;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+    .side.show{transform:none}
+    .side-ft{position:sticky;bottom:-22px;background:var(--card);padding-bottom:6px}
+    .fbtn{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+  }
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 110px}
+.offer3{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#A8703F;color:#fff;font-family:Montserrat,sans-serif;font-weight:500;letter-spacing:1px;text-align:center;padding:12px 16px;margin:0 auto 6px;max-width:1200px;border-radius:14px;font-size:17px;box-shadow:0 6px 18px rgba(168,112,63,.25)}
+.offer3 b{font-size:22px;background:#fff;color:#A8703F;border-radius:999px;padding:2px 12px}
+.offer3 small{font-weight:500;font-size:13px;opacity:.95;width:100%}
+@media(max-width:699px){.offer3{margin:4px 12px 6px;font-size:15px}.offer3 b{font-size:19px}}
+.card .p3{font-size:12px;font-weight:700;color:#8A5A2E}
+.promo-note{font-size:14px!important;font-weight:700;color:#fff!important;background:#A8703F;border-radius:10px;padding:8px 10px}
+.promo-note:empty{display:none}
+.rec-promo{background:#A8703F!important;color:#fff!important;font-weight:600}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.shop>*{min-width:0}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.social{display:flex;justify-content:center;gap:14px;margin-top:14px}.social a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);color:var(--ink);background:var(--card);transition:transform .15s}.social a:hover{transform:translateY(-2px)}
+.shop{align-items:start}.grid{align-content:start;align-items:start;grid-auto-rows:auto}.card{align-self:stretch;height:100%}
+.card .tag,.card .p3,.card .add{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;min-height:2.5em}
+.card .price{margin-top:auto}
+  .pay{font-size:13px;color:var(--muted,#6b6b6b);text-align:center;margin:2px 0 8px}
+</style>
+<script>window.ZV={"urso-boina":"5311a2cb","meow-varsity":"3fb46951","border-listras":"028ee10d","dogue-poodle-boina":"4a29d76c","california":"ab1b0551","dalmata-chic":"1eda3cbc","gucci-dog":"edb95b32","dogue-frenchie-verde":"d0c79619","urso-style":"27a981fa","brooklyn":"e43edf71","salsicha-passeio":"bb05250c","costa-amalfitana2":"c8e5a95a","capri-aragosta":"aeeb890d","golden-coracoes":"9d980718","gato-cafe":"08228f9c","soleil-sea":"53f6c859","dolce-amalfitana":"55044d76","lulu-bolsa-flores":"daa8c050","urso-summer-vibes":"397d1fbb","fashion-icon":"a48f6393","dogue-lulu-lenco":"14ee412d","dolce-vita":"29951b15","dalmata-boina":"ca7ac5f5","salsicha-sun":"fc1a9b85","border-flores":"a9e1d1dc","ovelha-encontrada":"b6adf47f","brooklyn-1898":"b610ccc0","pastor-flores":"03ffad89","ganso-limoes":"41161cd2","chihuahua-gravata-poa":"0e4eec2c","little-miss-chic-navy":"bc2ed79d","ny-east-coast":"a5739154","yeshua":"d208c134","cowgirl-folga":"f2a83c6f","golden-hnp":"54bbd1d3","frenchie-paris":"fc9e8ee7","poodle-coracoes":"4d2d9ccd","dogue-shihtzu":"32b47c98","god-is-good":"1d17516c","urso-adventure2":"dc3375ee","jesus-caminho":"64749356","ciao-bella":"026882b9","golden-miss-sunshine":"170e8c8c","dalmata-boina-1":"4a2969cd","jesus-amor":"f0f125d0","urso-weekend":"c3aab062","golden-renda":"875a5ca4","little-miss-chic-rosa":"e7f426fc","mr-iconic-beagle":"4c6e4ce9","glow-yorkie":"d33614dc","urso-blazer":"1d81a12f","pastor-laranjas":"2bdb8970","country-cavalo":"19f6dbb0","ny-extraordinary":"c1cc817a","adocats":"ee218369","gucci-cat":"401b8649","cowgirl-ester-1":"39d091fa","little-diva-chihuahua":"23abafb0","the-beagles":"9dbc9b8b","dogue-lulu-bolsa":"ec83dae8","dogue-border":"c5010932","dogue-ny":"df28d2c8","new-york":"c1fb1cb2","cristo-vive":"b9b9b2ff","urso-outfit":"23080760","glow-poodle":"15d3e5de","yeshua-flores":"2968e759","salsicha-vespa":"6db3045c","texas-cowgirl-1":"f2089650","salsicha-iconic":"71f83c08","amalfi":"40a19b42","cowgirl-ester":"e204c291","a-ele-toda-gloria":"9c24f986","gucci-dog-caramelo":"8f0714c9","dogue-salsicha":"d4e48d92","urso-summer2":"c98cb724","cocker-riviera":"90955dc7","gelato":"1b3d98a4","cat-chic":"7bd38f7d","riviera-girl":"867432e1","dogue-golden":"a01266f4","meow-marinheiro":"db659754","urso-lovely":"f054389e","iconic-beagle":"a9f9410b","dolce-club":"1f4bf5d2","citrus":"f01636aa","country-gata":"393fb6d7","texas-cowgirl":"423c4228","chihuahua-poa":"cab5bdd6","dogue-frenchie-limao":"c25bd410"}</script></head>
+<body>
+
+<header>
+  <div class="bar">
+    <img class="logo" src="img/logo-095b26.webp" width="400" height="181" fetchpriority="high" alt="TSURE">
+    <button class="cart-btn" onclick="openCart()" aria-label="Abrir sacola">
+      Sacola <span class="count" id="count">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="promo" aria-label="Promoção de lançamento"><picture><source media="(max-width:699px)" srcset="img/banner-celular-1080-bb2101.webp" width="1080" height="1341"><img src="img/banner-desktop-2400-4ce3f3.webp" width="2400" height="1339" fetchpriority="high" decoding="async" alt="Preço especial de lançamento: R$ 79,90 cada ou R$ 69,90 cada levando 3 ou mais"></picture></section>
+
+<nav class="filters" id="filters"></nav>
+<div class="shop">
+  <aside class="side" id="side" aria-label="Filtros"></aside>
+  <main class="grid" id="grid"></main>
+</div>
+<footer><img src="img/logo-rodape-56dd5f.webp" width="56" height="34" loading="lazy" alt="" style="width:56px;opacity:.9;margin-bottom:10px"><div style="font-family:Montserrat,sans-serif;letter-spacing:4px;font-weight:500;color:var(--ink)">T S U R E</div><div style="margin-top:6px">Para todas as suas versões.</div><div class="social"><a href="https://www.instagram.com/usetsure" target="_blank" rel="noopener" aria-label="Instagram @usetsure"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@usetsure" target="_blank" rel="noopener" aria-label="TikTok @usetsure"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.1a7.4 7.4 0 0 1-4-1.2v6.3c0 3.2-2.6 5.8-5.8 5.8S5 18.4 5 15.2s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 1 0 1.7 2.5V3h3.2z"/></svg></a></div><div style="font-size:12px;margin-top:6px">@usetsure</div></footer>
+
+<div class="float" id="float"><button class="primary" onclick="openCart()" id="floatBtn"></button></div>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Estampa ampliada">
+  <div class="zoom-stage" id="zst"><img id="zimg" alt=""></div>
+  <button class="zoom-x" onclick="zoomClose()" aria-label="Fechar">×</button>
+  <div class="zoom-hint">Arraste para ver os detalhes · toque para afastar/aproximar</div>
+</div>
+<div class="rec" id="rec" role="dialog" aria-modal="true" aria-labelledby="recT">
+  <button class="close" onclick="closeAll()" aria-label="Fechar">×</button>
+  <div class="rec-tag">Sua sacola está te esperando</div>
+  <h3 id="recT">Não vá embora ainda! 🛍️</h3>
+  <p id="recP"></p>
+  <div class="rec-imgs" id="recI"></div>
+  <div class="rec-promo">Levando 3 ou mais, cada peça sai por <b>R$ 69,90</b></div>
+  <button class="primary" onclick="closeAll();openCart()">Finalizar meu pedido</button>
+  <button class="ghost" onclick="closeAll()">Continuar olhando</button>
+</div>
+
+<div class="sheet modal" id="modal" role="dialog" aria-modal="true" aria-label="Detalhes da estampa"></div>
+
+<div class="sheet drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Sua sacola">
+  <div class="dh"><h2>Sua sacola</h2><button class="close" style="position:static" onclick="closeAll()" aria-label="Fechar">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df">
+    <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <div class="promo-note" id="pnote"></div>
+    <div class="pay">Pagamento via <b>Pix</b> ou <b>cartão de crédito</b></div>
+    <div class="hint" id="chint"></div>
+    <button class="primary" onclick="review()">Revisar pedido</button>
+  </div>
+  <div class="review" id="rv" style="display:none"></div>
+  <div class="df" id="rvf" style="display:none">
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener" onclick="sent()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+      Enviar pedido pelo WhatsApp
+    </a>
+    <a id="wa2" href="#" target="_blank" rel="noopener" style="text-align:center;font-size:13px;color:var(--muted);text-decoration:underline">Não abriu a conversa? Toque aqui para tentar de novo</a>
+    <button class="ghost" onclick="backToCart()">Voltar e editar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== CONFIGURAÇÃO — edite aqui ====== */
+const WHATSAPP = "47991992838";      // número principal (sem o 55, formato que funcionou no teste)
+const WHATSAPP_ALT = "554791992838"; // alternativa, usada no link "Não abriu?"
+const PRICE = 79.90;
+const PRICE3 = 69.90;
+function UP(){ return cart.reduce((a,i)=>a+i.qty,0)>=3 ? PRICE3 : PRICE; }
+const SIZES = ["P","M","G","GG"];
+const FITS = ["Baby tee","Camiseta tradicional"];
+const DETAILS = [
+  "Modelagem baby look em algodão peruano",
+  "Composição: 96% algodão e 4% elastano",
+  "Consulte a disponibilidade de cores: off white, amarelo manteiga, azul claro, rosa claro e preto",
+  "Produzida sob encomenda"
+];
+const PRODUCTS = [
+  {ref:"TSR-PET-01", id:"frenchie-paris", name:"Frenchie Parisienne", cat:"Pets", color:"Off White", imgs:["img/frenchie-paris-0-f6df8a.webp"]},
+  {ref:"TSR-PET-03", id:"cocker-riviera", name:"Cocker Riviera", cat:"Pets", color:"Off White", imgs:["img/cocker-riviera-0-e90acc.webp"]},
+  {ref:"TSR-PET-04", id:"dalmata-chic", name:"Dálmata Chic", cat:"Pets", color:"Off White", imgs:["img/dalmata-chic-0-2d318f.webp"]},
+  {ref:"TSR-URS-01", id:"urso-outfit", name:"Ursinho Outfit", cat:"Ursinhos", color:"Off White", imgs:["img/urso-outfit-0-c9281d.webp"]},
+  {ref:"TSR-PET-05", id:"salsicha-sun", name:"Salsicha Sunglasses", cat:"Pets", color:"Off White", imgs:["img/salsicha-sun-0-e86e17.webp"]},
+  {ref:"TSR-PET-06", id:"salsicha-vespa", name:"Salsicha de Vespa", cat:"Pets", color:"Off White", imgs:["img/salsicha-vespa-0-53c59a.webp"]},
+  {ref:"TSR-PET-07", id:"salsicha-iconic", name:"Salsicha Iconic", cat:"Pets", color:"Off White", imgs:["img/salsicha-iconic-0-828ecb.webp"]},
+  {ref:"TSR-URS-02", id:"urso-weekend", name:"Ursinho Weekend Club", cat:"Ursinhos", color:"Off White", imgs:["img/urso-weekend-0-3a8329.webp"]},
+  {ref:"TSR-CTR-01", id:"texas-cowgirl", name:"Texas Cowgirl Wild (frente e costas)", cat:"Country", color:"Off White", back:true, imgs:["img/texas-cowgirl-0-4b6b07.webp","img/texas-cowgirl-1-3ffd98.webp"]},
+  {ref:"TSR-CTR-02", id:"cowgirl-ester", name:"Cowgirl Ester 4:14 (frente e costas)", cat:"Country", color:"Off White", back:true, imgs:["img/cowgirl-ester-0-5f326d.webp","img/cowgirl-ester-1-6b655a.webp"]},
+  {ref:"TSR-CRI-01", id:"cristo-vive", name:"Cristo Vive em Mim", cat:"Cristã", color:"Off White", imgs:["img/cristo-vive-0-cb44bd.webp"]},
+  {ref:"TSR-CRI-02", id:"jesus-caminho", name:"Jesus, o Caminho", cat:"Cristã", color:"Preto", imgs:["img/jesus-caminho-0-7643b3.webp"]},
+  {ref:"TSR-MED-01", id:"soleil-sea", name:"Soleil & Sea", cat:"Mediterrâneo", color:"Off White", imgs:["img/soleil-sea-0-49c1de.webp"]},
+  {ref:"TSR-MED-02", id:"amalfi", name:"Amalfi Coast", cat:"Mediterrâneo", color:"Off White", imgs:["img/amalfi-0-79ce54.webp"]},
+  {ref:"TSR-CRI-03", id:"jesus-amor", name:"Jesus, Meu Maior Amor", cat:"Cristã", color:"Preto", imgs:["img/jesus-amor-0-a1de7a.webp"]},
+  {ref:"TSR-PET-08", id:"salsicha-passeio", name:"Salsicha Passeio", cat:"Pets", color:"Off White", imgs:["img/salsicha-passeio-0-e21bff.webp"]},
+  {ref:"TSR-MED-03", id:"dolce-club", name:"Dolce Vita Club", cat:"Mediterrâneo", color:"Off White", imgs:["img/dolce-club-0-62d9af.webp"]},
+  {ref:"TSR-MED-04", id:"ciao-bella", name:"Ciao Bella", cat:"Mediterrâneo", color:"Off White", imgs:["img/ciao-bella-0-887c86.webp"]},
+  {ref:"TSR-MED-05", id:"gelato", name:"Gelato Italiano", cat:"Mediterrâneo", color:"Off White", imgs:["img/gelato-0-471456.webp"]},
+  {ref:"TSR-MED-06", id:"dolce-vita", name:"La Dolce Vita Italia", cat:"Mediterrâneo", color:"Off White", imgs:["img/dolce-vita-0-bf7104.webp"]},
+  {ref:"TSR-MED-07", id:"dolce-amalfitana", name:"Dolce Vita Costa Amalfitana", cat:"Mediterrâneo", color:"Off White", imgs:["img/dolce-amalfitana-0-d2a43f.webp"]},
+  {ref:"TSR-URS-04", id:"urso-style", name:"Ursinho Style", cat:"Ursinhos", color:"Off White", imgs:["img/urso-style-0-c1d998.webp"]},
+  {ref:"TSR-PET-13", id:"chihuahua-poa", name:"Chihuahua Poá", cat:"Pets", color:"Off White", imgs:["img/chihuahua-poa-0-eec7f7.webp"]},
+  {ref:"TSR-URB-01", id:"california", name:"California", cat:"Urbana", color:"Off White", imgs:["img/california-0-1d120e.webp"]},
+  {ref:"TSR-URB-02", id:"new-york", name:"New York USA", cat:"Urbana", color:"Preto", imgs:["img/new-york-0-9c81fb.webp"]},
+  {ref:"TSR-PET-15", id:"dogue-ny", name:"Dogue New York", cat:"Pets", color:"Off White", imgs:["img/dogue-ny-0-4cb074.webp"]},
+  {ref:"TSR-CRI-04", id:"ovelha-encontrada", name:"Encontrada", cat:"Cristã", color:"Off White", imgs:["img/ovelha-encontrada-0-7005a4.webp"]},
+  {ref:"TSR-MED-09", id:"riviera-girl", name:"Riviera Girl", cat:"Mediterrâneo", color:"Off White", imgs:["img/riviera-girl-0-909749.webp"]},
+  {ref:"TSR-URB-03", id:"ny-east-coast", name:"New York East Coast", cat:"Urbana", color:"Off White", imgs:["img/ny-east-coast-0-1b3b1f.webp"]},
+  {ref:"TSR-CRI-05", id:"yeshua", name:"Yeshua, He Saves", cat:"Cristã", color:"Off White", imgs:["img/yeshua-0-2e6c2d.webp"]},
+  {ref:"TSR-CRI-06", id:"a-ele-toda-gloria", name:"A Ele Toda Glória", cat:"Cristã", color:"Off White", imgs:["img/a-ele-toda-gloria-0-d7a38b.webp"]},
+  {ref:"TSR-CRI-07", id:"god-is-good", name:"God Is Good All The Time", cat:"Cristã", color:"Off White", imgs:["img/god-is-good-0-ed36ad.webp"]},
+  {ref:"TSR-CRI-08", id:"yeshua-flores", name:"Yeshua Flores", cat:"Cristã", color:"Off White", imgs:["img/yeshua-flores-0-01553e.webp"]},
+  {ref:"TSR-URB-04", id:"brooklyn", name:"Brooklyn Athletics", cat:"Urbana", color:"Off White", imgs:["img/brooklyn-0-cc6943.webp"]},
+  {ref:"TSR-PET-16", id:"gucci-dog", name:"Gucci Dog", cat:"Pets", color:"Off White", imgs:["img/gucci-dog-0-aeb67a.webp"]},
+  {ref:"TSR-PET-33", id:"gucci-dog-caramelo", name:"Gucci Dog Caramelo", cat:"Pets", color:"Off White", imgs:["img/gucci-dog-caramelo-0-32bd81.webp"]},
+  {ref:"TSR-PET-17", id:"golden-renda", name:"Golden Renda", cat:"Pets", color:"Off White", imgs:["img/golden-renda-0-1f039f.webp"]},
+  {ref:"TSR-PET-18", id:"gato-cafe", name:"Gato Café", cat:"Pets", color:"Off White", imgs:["img/gato-cafe-0-6e553e.webp"]},
+  {ref:"TSR-PET-19", id:"adocats", name:"Adocats", cat:"Pets", color:"Off White", imgs:["img/adocats-0-f39e9b.webp"]},
+  {ref:"TSR-PET-20", id:"dogue-frenchie-limao", name:"Dogue Frenchie Limão", cat:"Pets", color:"Off White", imgs:["img/dogue-frenchie-limao-0-8d15a6.webp"]},
+  {ref:"TSR-PET-21", id:"border-listras", name:"Border Collie Listras", cat:"Pets", color:"Off White", imgs:["img/border-listras-0-18aa94.webp"]},
+  {ref:"TSR-PET-22", id:"dogue-golden", name:"Dogue Golden", cat:"Pets", color:"Off White", imgs:["img/dogue-golden-0-934298.webp"]},
+  {ref:"TSR-PET-23", id:"dogue-shihtzu", name:"Dogue Shih-tzu", cat:"Pets", color:"Off White", imgs:["img/dogue-shihtzu-0-d7e214.webp"]},
+  {ref:"TSR-PET-24", id:"golden-hnp", name:"Golden Fashion HNP", cat:"Pets", color:"Off White", imgs:["img/golden-hnp-0-698115.webp"]},
+  {ref:"TSR-PET-25", id:"dogue-salsicha", name:"Dogue Salsicha", cat:"Pets", color:"Off White", imgs:["img/dogue-salsicha-0-dd5387.webp"]},
+  {ref:"TSR-PET-26", id:"glow-poodle", name:"Radiant Glow Poodle", cat:"Pets", color:"Off White", imgs:["img/glow-poodle-0-29d250.webp"]},
+  {ref:"TSR-PET-27", id:"glow-yorkie", name:"Radiant Glow Yorkie", cat:"Pets", color:"Off White", imgs:["img/glow-yorkie-0-36df91.webp"]},
+  {ref:"TSR-PET-28", id:"dogue-border", name:"Dogue Border Collie", cat:"Pets", color:"Off White", imgs:["img/dogue-border-0-95264b.webp"]},
+  {ref:"TSR-PET-29", id:"dogue-lulu-bolsa", name:"Dogue Lulu na Bolsa", cat:"Pets", color:"Off White", imgs:["img/dogue-lulu-bolsa-0-74f406.webp"]},
+  {ref:"TSR-PET-30", id:"border-flores", name:"Border Collie Flores", cat:"Pets", color:"Off White", imgs:["img/border-flores-0-ef67c6.webp"]},
+  {ref:"TSR-PET-32", id:"pastor-flores", name:"Pastor Alemão Flores", cat:"Pets", color:"Off White", imgs:["img/pastor-flores-0-46e28b.webp"]},
+  {ref:"TSR-PET-34", id:"fashion-icon", name:"Salsicha Fashion Icon", cat:"Pets", color:"Off White", imgs:["img/fashion-icon-0-2a220d.webp"]},
+  {ref:"TSR-PET-35", id:"cat-chic", name:"Cat Chic", cat:"Pets", color:"Off White", imgs:["img/cat-chic-0-883aba.webp"]},
+  {ref:"TSR-PET-36", id:"gucci-cat", name:"Gucci Cat", cat:"Pets", color:"Off White", imgs:["img/gucci-cat-0-6173bd.webp"]},
+  {ref:"TSR-PET-37", id:"lulu-bolsa-flores", name:"Lulu na Bolsa com Flores", cat:"Pets", color:"Off White", imgs:["img/lulu-bolsa-flores-0-a83140.webp"]},
+  {ref:"TSR-PET-38", id:"meow-varsity", name:"Meow Varsity", cat:"Pets", color:"Off White", imgs:["img/meow-varsity-0-7d1ad8.webp"]},
+  {ref:"TSR-PET-39", id:"meow-marinheiro", name:"Meow Marinheiro", cat:"Pets", color:"Off White", imgs:["img/meow-marinheiro-0-8b46bc.webp"]},
+  {ref:"TSR-PET-40", id:"little-miss-chic-navy", name:"Little Miss Chic Marinho", cat:"Pets", color:"Off White", imgs:["img/little-miss-chic-navy-0-b95416.webp"]},
+  {ref:"TSR-PET-41", id:"little-miss-chic-rosa", name:"Little Miss Chic Rosa", cat:"Pets", color:"Off White", imgs:["img/little-miss-chic-rosa-0-4786c3.webp"]},
+  {ref:"TSR-PET-42", id:"dogue-lulu-lenco", name:"Dogue Lulu Lenço", cat:"Pets", color:"Off White", imgs:["img/dogue-lulu-lenco-0-1d997b.webp"]},
+  {ref:"TSR-PET-43", id:"dogue-frenchie-verde", name:"Dogue Frenchie Verde", cat:"Pets", color:"Off White", imgs:["img/dogue-frenchie-verde-0-f76b92.webp"]},
+  {ref:"TSR-PET-44", id:"little-diva-chihuahua", name:"Little Diva Chihuahua", cat:"Pets", color:"Off White", imgs:["img/little-diva-chihuahua-0-5b8fba.webp"]},
+  {ref:"TSR-PET-45", id:"chihuahua-gravata-poa", name:"Chihuahua Gravata Poá", cat:"Pets", color:"Off White", imgs:["img/chihuahua-gravata-poa-0-bea6db.webp"]},
+  {ref:"TSR-PET-46", id:"golden-coracoes", name:"Golden Corações", cat:"Pets", color:"Off White", imgs:["img/golden-coracoes-0-216db6.webp"]},
+  {ref:"TSR-PET-47", id:"golden-miss-sunshine", name:"Golden Miss Sunshine", cat:"Pets", color:"Off White", imgs:["img/golden-miss-sunshine-0-085874.webp"]},
+  {ref:"TSR-PET-48", id:"pastor-laranjas", name:"Pastor Alemão Laranjas", cat:"Pets", color:"Off White", imgs:["img/pastor-laranjas-0-7396db.webp"]},
+  {ref:"TSR-PET-49", id:"dogue-poodle-boina", name:"Dogue Poodle Boina", cat:"Pets", color:"Off White", imgs:["img/dogue-poodle-boina-0-822371.webp"]},
+  {ref:"TSR-PET-50", id:"poodle-coracoes", name:"Poodle Suéter Corações", cat:"Pets", color:"Off White", imgs:["img/poodle-coracoes-0-05df89.webp"]},
+  {ref:"TSR-PET-51", id:"iconic-beagle", name:"Iconic Beagle Cerejas", cat:"Pets", color:"Off White", imgs:["img/iconic-beagle-0-45da82.webp"]},
+  {ref:"TSR-PET-52", id:"the-beagles", name:"The Beagles", cat:"Pets", color:"Off White", imgs:["img/the-beagles-0-b647da.webp"]},
+  {ref:"TSR-PET-53", id:"mr-iconic-beagle", name:"Mr. Iconic Beagle", cat:"Pets", color:"Off White", imgs:["img/mr-iconic-beagle-0-0fd601.webp"]},
+  {ref:"TSR-URS-07", id:"urso-blazer", name:"Ursinho Outfit Blazer", cat:"Ursinhos", color:"Off White", imgs:["img/urso-blazer-0-609afe.webp"]},
+  {ref:"TSR-URS-08", id:"urso-boina", name:"Ursinho Outfit Boina", cat:"Ursinhos", color:"Off White", imgs:["img/urso-boina-0-534bc3.webp"]},
+  {ref:"TSR-URS-10", id:"urso-adventure2", name:"Ursinho Adventure", cat:"Ursinhos", color:"Off White", imgs:["img/urso-adventure2-0-8e04c3.webp"]},
+  {ref:"TSR-URS-11", id:"urso-lovely", name:"Ursinho Lovely", cat:"Ursinhos", color:"Off White", imgs:["img/urso-lovely-0-05a777.webp"]},
+  {ref:"TSR-URS-12", id:"urso-summer2", name:"Ursinho Summer", cat:"Ursinhos", color:"Off White", imgs:["img/urso-summer2-0-dd4c78.webp"]},
+  {ref:"TSR-URS-13", id:"urso-summer-vibes", name:"Ursinho Summer Vibes", cat:"Ursinhos", color:"Off White", imgs:["img/urso-summer-vibes-0-e34afe.webp"]},
+  {ref:"TSR-CTR-03", id:"country-gata", name:"Country Girl Gata", cat:"Country", color:"Off White", imgs:["img/country-gata-0-309366.webp"]},
+  {ref:"TSR-CTR-04", id:"country-cavalo", name:"Country Girl", cat:"Country", color:"Off White", imgs:["img/country-cavalo-0-977e1c.webp"]},
+  {ref:"TSR-CTR-05", id:"cowgirl-folga", name:"Cowgirl de Folga", cat:"Country", color:"Off White", imgs:["img/cowgirl-folga-0-e78916.webp"]},
+  {ref:"TSR-URB-05", id:"brooklyn-1898", name:"New York Brooklyn", cat:"Urbana", color:"Preto", imgs:["img/brooklyn-1898-0-15efa8.webp"]},
+  {ref:"TSR-URB-06", id:"ny-extraordinary", name:"New York Extraordinary", cat:"Urbana", color:"Off White", imgs:["img/ny-extraordinary-0-b1d4f6.webp"]},
+  {ref:"TSR-MED-11", id:"costa-amalfitana2", name:"Costa Amalfitana", cat:"Mediterrâneo", color:"Off White", imgs:["img/costa-amalfitana2-0-fa853f.webp"]},
+  {ref:"TSR-MED-12", id:"capri-aragosta", name:"Capri Aragosta", cat:"Mediterrâneo", color:"Off White", imgs:["img/capri-aragosta-0-286b92.webp"]},
+  {ref:"TSR-MED-13", id:"citrus", name:"Citrus", cat:"Mediterrâneo", color:"Off White", imgs:["img/citrus-0-5b551b.webp"]},
+  {ref:"TSR-MED-14", id:"ganso-limoes", name:"Ganso Limões", cat:"Mediterrâneo", color:"Off White", imgs:["img/ganso-limoes-0-e189ca.webp"]},
+  {ref:"TSR-PET-54", id:"dalmata-boina", name:"Dálmata Boina Rosa", cat:"Pets", color:"Preto ou Off White", imgs:["img/dalmata-boina-0-4d9ea5.webp","img/dalmata-boina-1-794c8d.webp"]},
+];
+PRODUCTS.forEach(p=>p.img=p.imgs[0]);
+/* ======================================= */
+
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const $ = id => document.getElementById(id);
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("tsure_cart_v2")||"[]"); } catch(e){}
+const save = () => { try{ localStorage.setItem("tsure_cart_v2",JSON.stringify(cart)); }catch(e){} };
+let filter = "Todas";
+
+const BREED={"dalmata-boina":"Outros","frenchie-paris":"Buldogue Francês","dogue-ny":"Buldogue Francês","dogue-frenchie-limao":"Buldogue Francês",
+"cocker-riviera":"Cocker Spaniel","dalmata-chic":"Dálmata",
+"salsicha-sun":"Salsicha","salsicha-vespa":"Salsicha","salsicha-iconic":"Salsicha","salsicha-passeio":"Salsicha","dogue-salsicha":"Salsicha","fashion-icon":"Salsicha",
+"chihuahua-poa":"Chihuahua","chihuahua-gravata-poa":"Chihuahua","gucci-dog":"Pitbull","gucci-dog-caramelo":"Pitbull",
+"golden-renda":"Golden Retriever","golden-coracoes":"Golden Retriever","golden-miss-sunshine":"Golden Retriever","dogue-golden":"Golden Retriever","golden-hnp":"Golden Retriever",
+"gato-cafe":"Gato","adocats":"Gato",
+"border-listras":"Border Collie","dogue-border":"Border Collie","border-flores":"Border Collie",
+"dogue-shihtzu":"Shih-tzu","glow-poodle":"Poodle","glow-yorkie":"Yorkshire",
+"dogue-lulu-bolsa":"Lulu da Pomerânia","little-miss-chic-navy":"Lulu da Pomerânia","little-miss-chic-rosa":"Lulu da Pomerânia","dogue-lulu-lenco":"Lulu da Pomerânia","dogue-frenchie-verde":"Buldogue Francês","little-diva-chihuahua":"Chihuahua","chihuahua-poa":"Chihuahua","pastor-flores":"Pastor Alemão","pastor-laranjas":"Pastor Alemão","dogue-poodle-boina":"Poodle","poodle-coracoes":"Poodle","iconic-beagle":"Beagle","the-beagles":"Beagle","mr-iconic-beagle":"Beagle","cat-chic":"Gato","gucci-cat":"Gato","lulu-bolsa-flores":"Lulu da Pomerânia","meow-varsity":"Gato","meow-marinheiro":"Gato"};
+let subSel=new Set();
+function BR(id){ const b=BREED[id]; if(!b) return undefined; return PRODUCTS.filter(p=>BREED[p.id]===b).length>1 ? b : "Outros"; }
+function visible(){ return PRODUCTS.filter(p=>(filter==="Todas"||p.cat===filter) && (!subSel.size || subSel.has(BR(p.id)))); }
+function renderSide(){
+  const cats=["Todas",...new Set(PRODUCTS.map(p=>p.cat))];
+  const cnt=c=>c==="Todas"?PRODUCTS.length:PRODUCTS.filter(p=>p.cat===c).length;
+  const showBreeds = filter==="Todas"||filter==="Pets";
+  const bc=b=>PRODUCTS.filter(p=>BR(p.id)===b).length;
+  const breeds=[...new Set(PRODUCTS.map(p=>BR(p.id)).filter(Boolean))].sort((a,b)=>(a==="Outros")-(b==="Outros")||bc(b)-bc(a)||a.localeCompare(b,"pt"));
+  $("side").innerHTML=`
+    <div class="side-hd"><b>Filtrar</b><button class="side-x" onclick="closeAll()" aria-label="Fechar">×</button></div>
+    <div class="side-sec"><div class="label">Categoria</div>
+      ${cats.map(c=>`<label class="opt"><input type="radio" name="fcat" ${c===filter?"checked":""} onchange="setFilter('${c}')"><span>${c}</span><em>${cnt(c)}</em></label>`).join("")}
+    </div>
+    ${showBreeds?`<div class="side-sec"><div class="label">Raça do pet</div>
+      ${breeds.map(b=>`<label class="opt"><input type="checkbox" ${subSel.has(b)?"checked":""} onchange="toggleSub('${b}')"><span>${b}</span><em>${bc(b)}</em></label>`).join("")}
+    </div>`:""}
+    <div class="side-ft">${subSel.size||filter!=="Todas"?`<button class="ghost" onclick="clearFilters()">Limpar filtros</button>`:""}
+      <button class="primary side-go" onclick="closeAll()">Ver ${visible().length} ${visible().length===1?"estampa":"estampas"}</button></div>`;
+}
+function toggleSub(b){ subSel.has(b)?subSel.delete(b):subSel.add(b); if(subSel.size && filter!=="Pets" && filter!=="Todas") filter="Pets"; renderFilters(); renderGrid(); renderSide(); }
+function clearFilters(){ subSel.clear(); filter="Todas"; renderFilters(); renderGrid(); renderSide(); }
+function openSide(){ renderSide(); show("side"); }
+const CAT_ICON={"Todas":"✨","Pets":"🐶","Ursinhos":"🧸","Country":"🤠","Cristã":"✝️","Mediterrâneo":"🍋","Urbana":"🏙️"};
+function renderFilters(){
+  const cats = ["Todas", ...new Set(PRODUCTS.map(p=>p.cat))];
+  const cnt = c => c==="Todas" ? PRODUCTS.length : PRODUCTS.filter(p=>p.cat===c).length;
+  const nf=subSel.size;
+  $("filters").innerHTML = `<button class="chip fbtn" onclick="openSide()">Filtrar${nf?`<span class="cn">${nf}</span>`:""}</button>` + cats.map(c=>`<button class="chip ${c===filter?'on':''}" data-c="${c}" onclick="setFilter('${c}')" aria-pressed="${c===filter}">${c}<span class="cn">${cnt(c)}</span></button>`).join("");
+  const on=$("filters").querySelector(".chip.on");
+  const fb=$("filters"); if(on) fb.scrollTo({left: on.offsetLeft - (fb.clientWidth-on.offsetWidth)/2, behavior:"smooth"});
+}
+function setFilter(c){
+  filter=c; if(c!=="Pets"&&c!=="Todas") subSel.clear(); renderFilters(); renderGrid(); renderSide();
+  const fb=$("filters"), top=fb.getBoundingClientRect().top+window.scrollY-(document.querySelector("header")?.offsetHeight||0);
+  if(window.scrollY>top) window.scrollTo({top, behavior:"smooth"});
+}
+
+function renderGrid(){
+  const list=visible();
+  if(!list.length){ $("grid").innerHTML=`<div class="empty" style="grid-column:1/-1">Nenhuma estampa com esse filtro.<br><button class="ghost" style="width:auto;margin-top:12px" onclick="clearFilters()">Limpar filtros</button></div>`; return; }
+  $("grid").innerHTML = list.map((p,i)=>`
+    <button class="card" onclick="openProduct('${p.id}')">
+      <div class="gal"><img src="${p.img}" srcset="${p.img.replace('.webp','-sm.webp')} 320w, ${p.img} 560w" sizes="(max-width:699px) 48vw, 360px" alt="Camiseta ${p.name}" width="560" height="700" loading="lazy" decoding="async">${p.back?`<span class="badge">Frente e costas</span>`:(p.imgs.length>1?`<span class="badge">${p.imgs.length} fotos</span>`:"")}${p.color!=="Off White"?`<span class="badge dark">${p.color}</span>`:""}</div>
+      <div class="info">
+        <span class="tag">${p.ref} · ${p.cat}</span>
+        <h3>${p.name}</h3>
+        <span class="price">${brl(PRICE)}</span><span class="p3">ou ${brl(PRICE3)} cada levando 3</span>
+        <span class="add">Escolher tamanho</span>
+      </div>
+    </button>`).join("");
+}
+
+let sel = {id:null,size:null,qty:1};
+function openProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  sel = {id, fit:null, size:null, qty:1, color:p.colors?p.colors[0]:null}; curImg=0; ga("view_item",{currency:"BRL",items:[gaItem(id)]});
+  $("modal").innerHTML = `
+    <div class="pm-bar"><button class="pm-back" onclick="closeAll()" aria-label="Voltar ao catálogo">← Voltar</button><button class="pm-x" onclick="closeAll()" aria-label="Fechar">×</button></div>
+    <div class="pm">
+      <div class="gal"><img id="mainimg" src="${p.img}" alt="Camiseta ${p.name}" onclick="zoomOpen('${p.id}',curImg)" style="cursor:zoom-in"><button class="zoom-btn" aria-label="Ampliar estampa" onclick="zoomOpen('${p.id}',curImg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></button>
+        ${p.imgs.length>1?`<div class="thumbs">${p.imgs.map((s,k)=>`<button class="${k?'':'on'}" onclick="pickImg(this,${k})"><img src="${s}" alt=""></button>`).join("")}</div><div class="badge">${p.imgs.length} fotos</div>`:""}
+      </div>
+      <div class="body">
+        <div><div class="label">Ref. ${p.ref}</div><h2>${p.name}</h2></div>
+        <div class="price">${brl(PRICE)}</div>
+        <div><div class="label">Tamanho</div>
+          <div class="sizes">${SIZES.map(s=>`<button class="size" data-s="${s}" onclick="pickSize('${s}')">${s}</button>`).join("")}</div>
+        </div>
+        <div><div class="label">Quantidade</div>
+          <div class="qty"><button onclick="chQty(-1)">−</button><span id="mq">1</span><button onclick="chQty(1)">+</button></div>
+        </div>
+        <div class="hint" id="hint"></div>
+        <button class="primary" onclick="addToCart()">Adicionar à sacola</button>
+        <ul class="details">${DETAILS.map(d=>`<li>${d}</li>`).join("")}</ul>
+      </div>
+    </div>`;
+  document.title=p.name+" · Camiseta TSURE"; show("modal"); /*URLPROD*/ try{ const u="/produto/"+id+"/"; if(location.pathname!==u) history.replaceState({sheet:1,p:id},"",u); }catch(e){}
+}
+let curImg=0;
+function pickImg(b,k){ curImg=k; const p=PRODUCTS.find(x=>x.id===sel.id); if(p.colors&&p.colors[k]){ return pickColor(k); } $("mainimg").src=p.imgs[k]; document.querySelectorAll(".thumbs button").forEach(x=>x.classList.toggle("on",x===b)); }
+function pickFit(f){ sel.fit=f; document.querySelectorAll(".fit").forEach(b=>b.classList.toggle("on",b.dataset.f===f)); $("hint").textContent=""; }
+function pickColor(k){ const p=PRODUCTS.find(x=>x.id===sel.id); sel.color=p.colors[k]; curImg=k; $("mainimg").src=p.imgs[k]; document.querySelectorAll(".col").forEach((b,j)=>b.classList.toggle("on",j===k)); document.querySelectorAll(".thumbs button").forEach((b,j)=>b.classList.toggle("on",j===k)); }
+function pickSize(s){ sel.size=s; document.querySelectorAll(".size:not(.fit):not(.col)").forEach(b=>b.classList.toggle("on",b.dataset.s===s)); $("hint").textContent=""; }
+function chQty(d){ sel.qty=Math.max(1,sel.qty+d); $("mq").textContent=sel.qty; }
+function addToCart(){
+  if(!sel.size){ $("hint").textContent="Escolha um tamanho para continuar."; return; }
+  const ex = cart.find(i=>i.id===sel.id && i.size===sel.size && i.fit===sel.fit && i.color===sel.color);
+  ex ? ex.qty+=sel.qty : cart.push({...sel}); ga("add_to_cart",{currency:"BRL",items:[gaItem(sel.id,sel.qty)]});
+  save(); renderCart(); closeAll(); toast("Adicionado à sacola ✓");
+}
+
+function renderCart(){
+  const n = cart.reduce((a,i)=>a+i.qty,0);
+  $("count").textContent = n;
+  $("float").classList.toggle("show", n>0);
+  $("floatBtn").textContent = `Ver sacola (${n}) · ${brl(n*UP())}`;
+  $("total").textContent = brl(n*UP());
+  $("pnote").textContent = n>=3 ? "Preço de lançamento aplicado: R$ 69,90 cada 🎉" : (n>0 ? `Leve ${3-n} a mais e pague R$ 69,90 em cada peça` : "");
+  $("items").innerHTML = cart.length ? cart.map((i,k)=>{
+    const p = PRODUCTS.find(x=>x.id===i.id);
+    return `<div class="item"><img src="${p.img}" alt="">
+      <div class="meta"><b>${p.name}</b><small>Ref. ${p.ref}<br>Tam. ${i.size} · ${i.color||p.color}</small>
+        <div class="row"><div class="qty"><button onclick="cq(${k},-1)">−</button><span>${i.qty}</span><button onclick="cq(${k},1)">+</button></div>
+        <span>${brl(i.qty*UP())}</span></div>
+        <button class="rm" style="align-self:flex-start" onclick="rm(${k})">Remover</button>
+      </div></div>`;
+  }).join("") : `<div class="empty">Sua sacola está vazia.<br>Escolha uma estampa para começar.</div>`;
+  $("df").style.display = cart.length ? "flex" : "none";
+  updateWa();
+}
+function cq(k,d){ orderId=null; cart[k].qty+=d; if(cart[k].qty<1) cart.splice(k,1); save(); renderCart(); }
+function rm(k){ cart.splice(k,1); save(); renderCart(); }
+
+function updateWa(){ $("chint").textContent=""; }
+
+let orderId = null;
+function newOrderId(){
+  const d=new Date(), p=n=>String(n).padStart(2,"0");
+  return `TSR-${p(d.getDate())}${p(d.getMonth()+1)}-${Math.floor(1000+Math.random()*9000)}`;
+}
+function customer(){
+  return {};
+}
+function buildMessage(c){
+  const n = cart.reduce((a,i)=>a+i.qty,0);
+  const date = new Date().toLocaleDateString("pt-BR");
+  let m = `🛍️ *NOVO PEDIDO — TSURE*\n`;
+  m += `Pedido nº ${orderId}\nData: ${date}\n\n`;
+  m += `*ITENS*\n`;
+  cart.forEach((i,k)=>{ const p=PRODUCTS.find(x=>x.id===i.id);
+    m += `${k+1}) *${p.ref}* — ${p.name}\n    Tam. ${i.size} · ${i.color||p.color} · Qtd ${i.qty} · ${brl(i.qty*UP())}\n`; });
+  m += `\n*RESUMO*\nPeças: ${n}\nSubtotal: ${brl(n*UP())}${n>=3?" (preço de lançamento: 3+ peças a R$ 69,90 cada)":""}\nFrete: a combinar\nPagamento: Pix ou cartão de crédito\n*Total dos produtos: ${brl(n*UP())}*\n\n`;
+  m += `\nAguardo a confirmação do pedido e do frete 😊`;
+  return m;
+}
+function review(){
+  const c=customer();
+  if(!orderId) orderId=newOrderId();
+  { const n0=cart.reduce((a,i)=>a+i.qty,0); ga("begin_checkout",{currency:"BRL",value:+(n0*UP()).toFixed(2),items:cart.map(i=>gaItem(i.id,i.qty))}); }
+  const n = cart.reduce((a,i)=>a+i.qty,0);
+  const esc = s=>s.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+  $("rv").innerHTML = `<div class="rcard">
+    <h4>Resumo do pedido</h4><div class="sub">Pedido nº ${orderId} · ${new Date().toLocaleDateString("pt-BR")}</div>
+    ${cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `<div class="rline"><div>${i.qty}x ${p.name}<small>Ref. ${p.ref}<br>Tam. ${i.size} · ${i.color||p.color}</small></div><div>${brl(i.qty*UP())}</div></div>`}).join("")}
+    <div class="rtot"><span>Total (${n} ${n===1?'peça':'peças'})</span><span>${brl(n*UP())}</span></div>
+    <div class="sub" style="margin:4px 0 0">Frete a combinar pelo WhatsApp<br>Pagamento a combinar pelo WhatsApp</div>
+  </div>
+  <p class="sub" style="margin-top:14px;text-align:center">Ao tocar em enviar, o WhatsApp abre com esse resumo pronto. É só enviar a mensagem.</p>`;
+  const txt = encodeURIComponent(buildMessage(c));
+  $("wa").href = `https://wa.me/${WHATSAPP}?text=${txt}`;
+  $("wa2").href = `https://wa.me/${WHATSAPP_ALT}?text=${txt}`;
+  $("items").style.display="none"; $("df").style.display="none";
+  $("rv").style.display="block"; $("rvf").style.display="flex";
+  document.querySelector(".dh h2").textContent="Revise seu pedido";
+}
+function backToCart(){
+  $("rv").style.display="none"; $("rvf").style.display="none"; $("items").style.display="";
+  document.querySelector(".dh h2").textContent="Sua sacola"; renderCart();
+}
+function sent(){ try{sessionStorage.setItem("tsure_sent","1")}catch(e){} setTimeout(()=>toast("Pedido aberto no WhatsApp ✓"),300); }
+
+const HOME_T="TSURE · Camisetas estampadas de pets, ursinhos e mais";
+function show(id){ if(id==="modal"||id==="drawer"||id==="side"){ try{ if(!history.state||!history.state.sheet){ if(location.pathname.indexOf("/produto/")===0) history.replaceState(null,"","/"); history.pushState({sheet:1},""); } }catch(e){} } $("overlay").classList.add("show"); $(id).classList.add("show"); document.body.style.overflow="hidden"; }
+function openCart(){ backToCart(); show("drawer"); if(cart.length) ga("view_cart",{currency:"BRL",value:+(cart.reduce((a,i)=>a+i.qty,0)*UP()).toFixed(2),items:cart.map(i=>gaItem(i.id,i.qty))}); }
+function closeAll(){ ["overlay","modal","drawer","rec","side"].forEach(i=>$(i).classList.remove("show")); document.body.style.overflow=""; document.title=HOME_T; try{ if(location.pathname.indexOf("/produto/")===0) history.replaceState(history.state,"","/"); }catch(e){} }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeAll(); });
+function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),1800); }
+
+(function(){ const hd=document.querySelector("header"); const set=()=>document.documentElement.style.setProperty("--hh",(hd?hd.offsetHeight:64)+"px"); set(); window.addEventListener("resize",set); })();
+renderFilters(); renderGrid(); renderSide(); renderCart();
+
+/* lupa / zoom da estampa */
+let Z={s:1,x:0,y:0,base:1,w:0,h:0};
+function zApply(){ const st=$("zst"),W=st.clientWidth,H=st.clientHeight,sw=Z.w*Z.base*Z.s,sh=Z.h*Z.base*Z.s;
+  Z.x=Math.min(0,Math.max(W-sw,Z.x)); Z.y=Math.min(0,Math.max(H-sh,Z.y)); if(sw<W)Z.x=(W-sw)/2; if(sh<H)Z.y=(H-sh)/2;
+  const im=$("zimg"); im.style.left=0; im.style.top=0; im.style.width=(Z.w*Z.base)+"px"; im.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`; }
+function zoomOpen(id,k){ const p=PRODUCTS.find(x=>x.id===id); const im=$("zimg"); im.onload=()=>{ const st=$("zst");
+    Z.w=im.naturalWidth; Z.h=im.naturalHeight; Z.base=Math.min(st.clientWidth/Z.w, st.clientHeight/Z.h);
+    // começa aproximado no peito (onde fica a estampa)
+    Z.s=2.2; const sw=Z.w*Z.base*Z.s, sh=Z.h*Z.base*Z.s; Z.x=(st.clientWidth-sw)/2; Z.y=st.clientHeight/2-sh*0.5; zApply(); };
+  const _zf = (!k) ? p.id : `${p.id}-${k}`; const hi = `zoom/${_zf}.jpg?v=${(window.ZV||{})[_zf]||""}`;
+  im.src=p.imgs[k||0];
+  if(hi){ const pre=new Image(); pre.onload=()=>{ if($("zoom").classList.contains("show") && im.dataset.pid===p.id){ const s=Z.s,x=Z.x,y=Z.y; im.onload=null; im.src=hi; Z.w=pre.naturalWidth; Z.h=pre.naturalHeight; const st=$("zst"); const ob=Z.base; Z.base=Math.min(st.clientWidth/Z.w, st.clientHeight/Z.h); Z.s=s; Z.x=x; Z.y=y; zApply(); } }; pre.src=hi; }
+  im.dataset.pid=p.id; $("zoom").classList.add("show"); document.body.style.overflow="hidden"; }
+function zoomClose(){ $("zoom").classList.remove("show"); if(!$("modal").classList.contains("show")) document.body.style.overflow=""; }
+(function(){ const st=$("zst"); let drag=null,moved=false;
+  st.addEventListener("pointerdown",e=>{ drag={x:e.clientX,y:e.clientY,ox:Z.x,oy:Z.y}; moved=false; st.setPointerCapture(e.pointerId); });
+  st.addEventListener("pointermove",e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>6) moved=true; Z.x=drag.ox+dx; Z.y=drag.oy+dy; zApply(); });
+  st.addEventListener("pointerup",e=>{ if(drag && !moved){ const r=st.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top, ns=Z.s>1.05?1:2.2, f=ns/Z.s; Z.x=px-(px-Z.x)*f; Z.y=py-(py-Z.y)*f; Z.s=ns; zApply(); } drag=null; });
+  st.addEventListener("wheel",e=>{ e.preventDefault(); const r=st.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top, ns=Math.min(4,Math.max(1,Z.s*(e.deltaY<0?1.15:1/1.15))), f=ns/Z.s; Z.x=px-(px-Z.x)*f; Z.y=py-(py-Z.y)*f; Z.s=ns; zApply(); },{passive:false});
+  window.addEventListener("resize",()=>{ if($("zoom").classList.contains("show")) zApply(); });
+})();
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && $("zoom").classList.contains("show")){ e.stopImmediatePropagation(); zoomClose(); } },true);
+
+window.addEventListener("popstate",()=>{ if($("zoom").classList.contains("show")) zoomClose(); if(["modal","drawer","rec","side"].some(i=>$(i).classList.contains("show"))) closeAll(true); });
+
+/* recuperação de sacola */
+let recShown=false;
+function recover(force){
+  const n=cart.reduce((a,i)=>a+i.qty,0);
+  if(!n||recShown) return;
+  try{ if(sessionStorage.getItem("tsure_sent")) return; }catch(e){}
+  if(!force && ($("drawer").classList.contains("show")||$("modal").classList.contains("show"))) return;
+  recShown=true;
+  $("recP").textContent = `Você deixou ${n} ${n===1?"peça":"peças"} na sacola (${brl(n*UP())}). Finalize agora pelo WhatsApp antes que acabe o preço de lançamento.`;
+  $("recI").innerHTML = cart.slice(0,3).map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return p?`<img src="${p.imgs[0]}" alt="">`:""}).join("");
+  closeAll(); show("rec");
+}
+// ao tentar sair (mouse indo para fechar a aba / barra do navegador)
+document.addEventListener("mouseout",e=>{ if(!e.relatedTarget && e.clientY<=5) recover(); });
+// ao voltar para a aba depois de sair (celular)
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && cart.length) setTimeout(()=>recover(),400); });
+// ao reabrir o catálogo com itens salvos na sacola
+let back=false; try{ back=!!localStorage.getItem("tsure_visited"); localStorage.setItem("tsure_visited","1"); }catch(e){}
+if(back && cart.length) setTimeout(()=>recover(),1500);
+// aviso do navegador ao fechar com itens na sacola
+window.addEventListener("beforeunload",e=>{ let s=false; try{s=!!sessionStorage.getItem("tsure_sent")}catch(_){} if(cart.length && !s){ e.preventDefault(); e.returnValue=""; } });
+// abrir produto pela URL /produto/<id>/
+(function(){ const m=location.pathname.match(/^\/produto\/([^\/]+)\/?$/); if(m&&PRODUCTS.some(x=>x.id===m[1])){ history.replaceState(null,"","/"); history.pushState({sheet:1},"","/produto/"+m[1]+"/"); openProduct(m[1]); } })();
+</script>
+</body>
+</html>

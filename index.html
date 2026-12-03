@@ -490,7 +490,7 @@ function openProduct(id){
         <ul class="details">${DETAILS.map(d=>`<li>${d}</li>`).join("")}</ul>
       </div>
     </div>`;
-  show("modal");
+  document.title=p.name+" · Camiseta TSURE"; show("modal"); /*URLPROD*/ try{ const u="/produto/"+id+"/"; if(location.pathname!==u) history.replaceState({sheet:1,p:id},"",u); }catch(e){}
 }
 let curImg=0;
 function pickImg(b,k){ curImg=k; const p=PRODUCTS.find(x=>x.id===sel.id); if(p.colors&&p.colors[k]){ return pickColor(k); } $("mainimg").src=p.imgs[k]; document.querySelectorAll(".thumbs button").forEach(x=>x.classList.toggle("on",x===b)); }
@@ -575,9 +575,10 @@ function backToCart(){
 }
 function sent(){ try{sessionStorage.setItem("tsure_sent","1")}catch(e){} setTimeout(()=>toast("Pedido aberto no WhatsApp ✓"),300); }
 
-function show(id){ if(id==="modal"||id==="drawer"||id==="side"){ try{ if(!history.state||!history.state.sheet) history.pushState({sheet:1},""); }catch(e){} } $("overlay").classList.add("show"); $(id).classList.add("show"); document.body.style.overflow="hidden"; }
+const HOME_T="TSURE · Camisetas estampadas de pets, ursinhos e mais";
+function show(id){ if(id==="modal"||id==="drawer"||id==="side"){ try{ if(!history.state||!history.state.sheet){ if(location.pathname.indexOf("/produto/")===0) history.replaceState(null,"","/"); history.pushState({sheet:1},""); } }catch(e){} } $("overlay").classList.add("show"); $(id).classList.add("show"); document.body.style.overflow="hidden"; }
 function openCart(){ backToCart(); show("drawer"); if(cart.length) ga("view_cart",{currency:"BRL",value:+(cart.reduce((a,i)=>a+i.qty,0)*UP()).toFixed(2),items:cart.map(i=>gaItem(i.id,i.qty))}); }
-function closeAll(){ ["overlay","modal","drawer","rec","side"].forEach(i=>$(i).classList.remove("show")); document.body.style.overflow=""; }
+function closeAll(){ ["overlay","modal","drawer","rec","side"].forEach(i=>$(i).classList.remove("show")); document.body.style.overflow=""; document.title=HOME_T; try{ if(location.pathname.indexOf("/produto/")===0) history.replaceState(history.state,"","/"); }catch(e){} }
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeAll(); });
 function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),1800); }
 
@@ -630,6 +631,8 @@ let back=false; try{ back=!!localStorage.getItem("tsure_visited"); localStorage.
 if(back && cart.length) setTimeout(()=>recover(),1500);
 // aviso do navegador ao fechar com itens na sacola
 window.addEventListener("beforeunload",e=>{ let s=false; try{s=!!sessionStorage.getItem("tsure_sent")}catch(_){} if(cart.length && !s){ e.preventDefault(); e.returnValue=""; } });
+// abrir produto pela URL /produto/<id>/
+(function(){ const m=location.pathname.match(/^\/produto\/([^\/]+)\/?$/); if(m&&PRODUCTS.some(x=>x.id===m[1])){ history.replaceState(null,"","/"); history.pushState({sheet:1},"","/produto/"+m[1]+"/"); openProduct(m[1]); } })();
 </script>
 </body>
 </html>
