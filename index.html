@@ -469,7 +469,7 @@ function renderGrid(){
 let sel = {id:null,size:null,qty:1};
 function openProduct(id){
   const p = PRODUCTS.find(x=>x.id===id);
-  sel = {id, fit:null, size:null, qty:1, color:p.colors?p.colors[0]:null}; curImg=0; ga("view_item",{currency:"BRL",items:[gaItem(id)]});
+  sel = {id, fit:null, size:null, qty:1, color:p.colors?p.colors[0]:null}; curImg=0;
   $("modal").innerHTML = `
     <div class="pm-bar"><button class="pm-back" onclick="closeAll()" aria-label="Voltar ao catálogo">← Voltar</button><button class="pm-x" onclick="closeAll()" aria-label="Fechar">×</button></div>
     <div class="pm">
@@ -490,7 +490,7 @@ function openProduct(id){
         <ul class="details">${DETAILS.map(d=>`<li>${d}</li>`).join("")}</ul>
       </div>
     </div>`;
-  document.title=p.name+" · Camiseta TSURE"; show("modal"); /*URLPROD*/ try{ const u="/produto/"+id+"/"; if(location.pathname!==u) history.replaceState({sheet:1,p:id},"",u); }catch(e){}
+  document.title=p.name+" · Camiseta TSURE"; show("modal"); /*URLPROD*/ try{ const u="/produto/"+id+"/"; if(location.pathname!==u) history.replaceState({sheet:1,p:id},"",u); }catch(e){} ga("view_item",{currency:"BRL",items:[gaItem(id)]});
 }
 let curImg=0;
 function pickImg(b,k){ curImg=k; const p=PRODUCTS.find(x=>x.id===sel.id); if(p.colors&&p.colors[k]){ return pickColor(k); } $("mainimg").src=p.imgs[k]; document.querySelectorAll(".thumbs button").forEach(x=>x.classList.toggle("on",x===b)); }
