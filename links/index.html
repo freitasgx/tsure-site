@@ -62,19 +62,7 @@
     overflow-x:hidden;
   }
 
-  /* Linhas de dobra discretas (detalhe gráfico) */
-  body::before,body::after{
-    content:"";
-    position:fixed;
-    pointer-events:none;
-    z-index:0;
-    width:160vmax;height:1px;
-    background:var(--areia);
-    opacity:.55;
-    left:50%;top:50%;
-  }
-  body::before{transform:translate(-50%,-50%) rotate(38deg) translateY(-34vh)}
-  body::after{transform:translate(-50%,-50%) rotate(-38deg) translateY(38vh)}
+
 
   .wrap{
     position:relative;z-index:1;
