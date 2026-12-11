@@ -307,13 +307,13 @@ const DETAILS = [
   "Produzida sob encomenda"
 ];
 const PRODUCTS = [
-  {ref:"TSR-PET-01", id:"frenchie-paris", name:"Frenchie Parisienne", cat:"Pets", color:"Off White", imgs:["img/frenchie-paris-0-f6df8a.webp"]},
+  {ref:id:"frenchie-paris", name:"Frenchie Parisienne", cat:"Pets", color:"Off White", imgs:["img/frenchie-paris-0-f6df8a.webp"]},
   {ref:"TSR-PET-03", id:"cocker-riviera", name:"Cocker Riviera", cat:"Pets", color:"Off White", imgs:["img/cocker-riviera-0-e90acc.webp"]},
   {ref:"TSR-PET-04", id:"dalmata-chic", name:"Dálmata Chic", cat:"Pets", color:"Off White", imgs:["img/dalmata-chic-0-2d318f.webp"]},
   {ref:"TSR-URS-01", id:"urso-outfit", name:"Ursinho Outfit", cat:"Ursinhos", color:"Off White", imgs:["img/urso-outfit-0-c9281d.webp"]},
   {ref:"TSR-PET-05", id:"salsicha-sun", name:"Salsicha Sunglasses", cat:"Pets", color:"Off White", imgs:["img/salsicha-sun-0-e86e17.webp"]},
   {ref:"TSR-PET-06", id:"salsicha-vespa", name:"Salsicha de Vespa", cat:"Pets", color:"Off White", imgs:["img/salsicha-vespa-0-53c59a.webp"]},
-  {ref:"TSR-PET-07", id:"salsicha-iconic", name:"Salsicha Iconic", cat:"Pets", color:"Off White", imgs:["img/salsicha-iconic-0-828ecb.webp"]},
+  {ref:id:"salsicha-iconic", name:"Salsicha Iconic", cat:"Pets", color:"Off White", imgs:["img/salsicha-iconic-0-828ecb.webp"]},
   {ref:"TSR-URS-02", id:"urso-weekend", name:"Ursinho Weekend Club", cat:"Ursinhos", color:"Off White", imgs:["img/urso-weekend-0-3a8329.webp"]},
   {ref:"TSR-CTR-01", id:"texas-cowgirl", name:"Texas Cowgirl Wild (frente e costas)", cat:"Country", color:"Off White", back:true, imgs:["img/texas-cowgirl-0-4b6b07.webp","img/texas-cowgirl-1-3ffd98.webp"]},
   {ref:"TSR-CTR-02", id:"cowgirl-ester", name:"Cowgirl Ester 4:14 (frente e costas)", cat:"Country", color:"Off White", back:true, imgs:["img/cowgirl-ester-0-5f326d.webp","img/cowgirl-ester-1-6b655a.webp"]},
@@ -398,7 +398,7 @@ const PRODUCTS = [
   {ref:"TSR-PET-56", id:"dogue-dachshund-rosa", name:"Dogue Dachshund Rosa", cat:"Pets", color:"Off White", imgs:["img/dogue-dachshund-rosa-0-467b3a.webp"]},
 ];
 PRODUCTS.forEach(p=>p.img=p.imgs[0]);
-/*ESTOQUE*/ const SEM_ESTOQUE=new Set(["TSR-PET-01", "TSR-PET-07", "TSR-MED-05", "TSR-MED-09", "TSR-CRI-05", "TSR-CRI-06", "TSR-CRI-08", "TSR-PET-17", "TSR-PET-18", "TSR-PET-21", "TSR-PET-34", "TSR-PET-46", "TSR-URS-10", "TSR-URS-12", "TSR-URS-13", "TSR-MED-11", "TSR-MED-12", "TSR-PET-54", "TSR-PET-56"]); PRODUCTS.forEach(p=>p.out=SEM_ESTOQUE.has(p.ref));
+/*ESTOQUE*/ const SEM_ESTOQUE=new Set(["TSR-MED-05", "TSR-MED-09", "TSR-CRI-05", "TSR-CRI-06", "TSR-CRI-08", "TSR-PET-17", "TSR-PET-18", "TSR-PET-21", "TSR-PET-34", "TSR-PET-46", "TSR-URS-10", "TSR-URS-12", "TSR-URS-13", "TSR-MED-11", "TSR-MED-12", "TSR-PET-56"]); PRODUCTS.forEach(p=>p.out=SEM_ESTOQUE.has(p.ref));
 /* ======================================= */
 
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});

@@ -225,7 +225,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 .card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;min-height:2.5em}
 .card .price{margin-top:auto}
   .pay{font-size:13px;color:var(--muted,#6b6b6b);text-align:center;margin:2px 0 8px}
-.gal{position:relative}.soldout{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:rgba(28,28,28,.8);color:#fff;text-align:center;padding:10px 6px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;z-index:3;pointer-events:none}.card.out img,.out-img{opacity:.55}.card.out .add{background:#e6e1d8;color:#8a8379}button.primary:disabled{opacity:.5;cursor:not-allowed}
+.gal{position:relative}.soldout{position:absolute;left:0;right:0;bottom:0;background:rgba(28,28,28,.8);color:#fff;text-align:center;padding:10px 6px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;z-index:3;pointer-events:none}.card.out img,.out-img{opacity:.55}.card.out .add{background:#e6e1d8;color:#8a8379}button.primary:disabled{opacity:.5;cursor:not-allowed}
 </style>
 <script>window.ZV={"dogue-dachshund-rosa":"fb848ea2","dogue-dachshund-marrom":"09301b8f","urso-boina":"5311a2cb","meow-varsity":"3fb46951","border-listras":"028ee10d","dogue-poodle-boina":"4a29d76c","california":"ab1b0551","dalmata-chic":"1eda3cbc","gucci-dog":"edb95b32","dogue-frenchie-verde":"d0c79619","urso-style":"27a981fa","brooklyn":"e43edf71","salsicha-passeio":"bb05250c","costa-amalfitana2":"c8e5a95a","capri-aragosta":"aeeb890d","golden-coracoes":"9d980718","gato-cafe":"08228f9c","soleil-sea":"53f6c859","dolce-amalfitana":"55044d76","lulu-bolsa-flores":"daa8c050","urso-summer-vibes":"397d1fbb","fashion-icon":"354d3bdd","dogue-lulu-lenco":"14ee412d","dolce-vita":"29951b15","dalmata-boina":"ca7ac5f5","salsicha-sun":"fc1a9b85","border-flores":"a9e1d1dc","ovelha-encontrada":"b6adf47f","brooklyn-1898":"b610ccc0","pastor-flores":"03ffad89","ganso-limoes":"41161cd2","chihuahua-gravata-poa":"0e4eec2c","little-miss-chic-navy":"bc2ed79d","ny-east-coast":"a5739154","yeshua":"d208c134","cowgirl-folga":"f2a83c6f","golden-hnp":"54bbd1d3","frenchie-paris":"fc9e8ee7","poodle-coracoes":"4d2d9ccd","dogue-shihtzu":"32b47c98","god-is-good":"1d17516c","urso-adventure2":"dc3375ee","jesus-caminho":"64749356","ciao-bella":"026882b9","golden-miss-sunshine":"170e8c8c","dalmata-boina-1":"4a2969cd","jesus-amor":"f0f125d0","urso-weekend":"c3aab062","golden-renda":"875a5ca4","little-miss-chic-rosa":"e7f426fc","mr-iconic-beagle":"4c6e4ce9","glow-yorkie":"d33614dc","urso-blazer":"1d81a12f","pastor-laranjas":"2bdb8970","country-cavalo":"19f6dbb0","ny-extraordinary":"c1cc817a","adocats":"ee218369","gucci-cat":"401b8649","cowgirl-ester-1":"39d091fa","little-diva-chihuahua":"23abafb0","the-beagles":"9dbc9b8b","dogue-lulu-bolsa":"ec83dae8","dogue-border":"c5010932","dogue-ny":"df28d2c8","new-york":"c1fb1cb2","cristo-vive":"b9b9b2ff","urso-outfit":"23080760","glow-poodle":"15d3e5de","yeshua-flores":"2968e759","salsicha-vespa":"6db3045c","texas-cowgirl-1":"f2089650","salsicha-iconic":"71f83c08","amalfi":"40a19b42","cowgirl-ester":"e204c291","a-ele-toda-gloria":"9c24f986","gucci-dog-caramelo":"8f0714c9","dogue-salsicha":"d4e48d92","urso-summer2":"c98cb724","cocker-riviera":"90955dc7","gelato":"1b3d98a4","cat-chic":"7bd38f7d","riviera-girl":"867432e1","dogue-golden":"a01266f4","meow-marinheiro":"db659754","urso-lovely":"f054389e","iconic-beagle":"a9f9410b","dolce-club":"1f4bf5d2","citrus":"f01636aa","country-gata":"393fb6d7","texas-cowgirl":"423c4228","chihuahua-poa":"cab5bdd6","dogue-frenchie-limao":"c25bd410"}</script></head>
 <body>
@@ -308,13 +308,13 @@ const DETAILS = [
   "Produzida sob encomenda"
 ];
 const PRODUCTS = [
-  {ref:"TSR-PET-01", id:"frenchie-paris", name:"Frenchie Parisienne", cat:"Pets", color:"Off White", imgs:["img/frenchie-paris-0-f6df8a.webp"]},
+  {ref:id:"frenchie-paris", name:"Frenchie Parisienne", cat:"Pets", color:"Off White", imgs:["img/frenchie-paris-0-f6df8a.webp"]},
   {ref:"TSR-PET-03", id:"cocker-riviera", name:"Cocker Riviera", cat:"Pets", color:"Off White", imgs:["img/cocker-riviera-0-e90acc.webp"]},
   {ref:"TSR-PET-04", id:"dalmata-chic", name:"Dálmata Chic", cat:"Pets", color:"Off White", imgs:["img/dalmata-chic-0-2d318f.webp"]},
   {ref:"TSR-URS-01", id:"urso-outfit", name:"Ursinho Outfit", cat:"Ursinhos", color:"Off White", imgs:["img/urso-outfit-0-c9281d.webp"]},
   {ref:"TSR-PET-05", id:"salsicha-sun", name:"Salsicha Sunglasses", cat:"Pets", color:"Off White", imgs:["img/salsicha-sun-0-e86e17.webp"]},
   {ref:"TSR-PET-06", id:"salsicha-vespa", name:"Salsicha de Vespa", cat:"Pets", color:"Off White", imgs:["img/salsicha-vespa-0-53c59a.webp"]},
-  {ref:"TSR-PET-07", id:"salsicha-iconic", name:"Salsicha Iconic", cat:"Pets", color:"Off White", imgs:["img/salsicha-iconic-0-828ecb.webp"]},
+  {ref:id:"salsicha-iconic", name:"Salsicha Iconic", cat:"Pets", color:"Off White", imgs:["img/salsicha-iconic-0-828ecb.webp"]},
   {ref:"TSR-URS-02", id:"urso-weekend", name:"Ursinho Weekend Club", cat:"Ursinhos", color:"Off White", imgs:["img/urso-weekend-0-3a8329.webp"]},
   {ref:"TSR-CTR-01", id:"texas-cowgirl", name:"Texas Cowgirl Wild (frente e costas)", cat:"Country", color:"Off White", back:true, imgs:["img/texas-cowgirl-0-4b6b07.webp","img/texas-cowgirl-1-3ffd98.webp"]},
   {ref:"TSR-CTR-02", id:"cowgirl-ester", name:"Cowgirl Ester 4:14 (frente e costas)", cat:"Country", color:"Off White", back:true, imgs:["img/cowgirl-ester-0-5f326d.webp","img/cowgirl-ester-1-6b655a.webp"]},
@@ -399,7 +399,7 @@ const PRODUCTS = [
   {ref:"TSR-PET-56", id:"dogue-dachshund-rosa", name:"Dogue Dachshund Rosa", cat:"Pets", color:"Off White", imgs:["img/dogue-dachshund-rosa-0-467b3a.webp"]},
 ];
 PRODUCTS.forEach(p=>p.img=p.imgs[0]);
-/*ESTOQUE*/ const SEM_ESTOQUE=new Set(["TSR-PET-01", "TSR-PET-07", "TSR-MED-05", "TSR-MED-09", "TSR-CRI-05", "TSR-CRI-06", "TSR-CRI-08", "TSR-PET-17", "TSR-PET-18", "TSR-PET-21", "TSR-PET-34", "TSR-PET-46", "TSR-URS-10", "TSR-URS-12", "TSR-URS-13", "TSR-MED-11", "TSR-MED-12", "TSR-PET-54", "TSR-PET-56"]); PRODUCTS.forEach(p=>p.out=SEM_ESTOQUE.has(p.ref));
+/*ESTOQUE*/ const SEM_ESTOQUE=new Set(["TSR-MED-05", "TSR-MED-09", "TSR-CRI-05", "TSR-CRI-06", "TSR-CRI-08", "TSR-PET-17", "TSR-PET-18", "TSR-PET-21", "TSR-PET-34", "TSR-PET-46", "TSR-URS-10", "TSR-URS-12", "TSR-URS-13", "TSR-MED-11", "TSR-MED-12", "TSR-PET-56"]); PRODUCTS.forEach(p=>p.out=SEM_ESTOQUE.has(p.ref));
 /* ======================================= */
 
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
