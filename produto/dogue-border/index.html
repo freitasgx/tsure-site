@@ -399,7 +399,7 @@ const PRODUCTS = [
   {ref:"TSR-PET-56", id:"dogue-dachshund-rosa", name:"Dogue Dachshund Rosa", cat:"Pets", color:"Off White", imgs:["img/dogue-dachshund-rosa-0-467b3a.webp"]},
 ];
 PRODUCTS.forEach(p=>p.img=p.imgs[0]);
-/*ESTOQUE*/ const SEM_ESTOQUE=new Set(["TSR-URB-01", "TSR-PET-08", "TSR-PET-23", "TSR-PET-27", "TSR-PET-28", "TSR-PET-30", "TSR-PET-54", "TSR-PET-45", "TSR-MED-05", "TSR-MED-09", "TSR-CRI-05", "TSR-CRI-06", "TSR-CRI-08", "TSR-PET-17", "TSR-PET-18", "TSR-PET-21", "TSR-PET-34", "TSR-PET-46", "TSR-URS-10", "TSR-URS-12", "TSR-URS-13", "TSR-MED-11", "TSR-MED-12", "TSR-PET-56"]); PRODUCTS.forEach(p=>p.out=SEM_ESTOQUE.has(p.ref));
+/*ESTOQUE*/ const SEM_ESTOQUE=new Set(["TSR-CTR-02", "TSR-URB-01", "TSR-PET-08", "TSR-PET-23", "TSR-PET-27", "TSR-PET-28", "TSR-PET-30", "TSR-PET-54", "TSR-PET-45", "TSR-MED-05", "TSR-MED-09", "TSR-CRI-05", "TSR-CRI-06", "TSR-CRI-08", "TSR-PET-17", "TSR-PET-18", "TSR-PET-21", "TSR-PET-34", "TSR-PET-46", "TSR-URS-10", "TSR-URS-12", "TSR-URS-13", "TSR-MED-11", "TSR-MED-12", "TSR-PET-56"]); PRODUCTS.forEach(p=>p.out=SEM_ESTOQUE.has(p.ref));
 /* ======================================= */
 
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
