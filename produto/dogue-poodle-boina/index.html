@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head><base href="/">
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];addEventListener("load",function(){setTimeout(function(){t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)},1500)})}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");if(location.hostname.indexOf("usetsure")>-1){fbq("init","1908081233892964");fbq("track","PageView")}</script>
 <script>addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=G-855QQ51LF4";document.head.appendChild(s)},1500)})</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-855QQ51LF4');
-function ga(ev,p){try{if(location.hostname.indexOf("usetsure")>-1)gtag('event',ev,p)}catch(e){}}
+function ga(ev,p){try{if(location.hostname.indexOf("usetsure")>-1){gtag('event',ev,p);mp(ev,p)}}catch(e){}}
+var MPX={view_item:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout",purchase:"Purchase",contato_whatsapp:"Contact"};function mp(ev,p){var n=MPX[ev];if(!n||!window.fbq)return;p=p||{};var it=p.items||[],d={};if(it.length){d.content_ids=it.map(function(i){return i.item_id});d.content_type="product";d.contents=it.map(function(i){return{id:i.item_id,quantity:i.quantity||1}});d.num_items=it.reduce(function(a,i){return a+(i.quantity||1)},0)}if(p.value!=null){d.value=p.value;d.currency="BRL"}fbq("track",n,d)}
 function gaItem(id,q){const p=(typeof PRODUCTS!=="undefined"&&PRODUCTS.find(x=>x.id===id))||{};return {item_id:p.ref||id,item_name:p.name,item_category:p.cat,price:79.9,quantity:q||1}}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a)return;const n=(typeof cart!=="undefined")?cart.reduce((s,i)=>s+i.qty,0):0;const v=n?+(n*UP()).toFixed(2):0,it=n?cart.map(i=>gaItem(i.id,i.qty)):[];if(n&&(a.id==="wa"||a.id==="wa2")){ga("pedido_whatsapp",{currency:"BRL",value:v,pecas:n,pedido:String(orderId||"")});ga("purchase",{transaction_id:String(orderId||Date.now()),currency:"BRL",value:v,items:it})}else ga("contato_whatsapp",{link_id:a.id||""})},true);
 </script>
