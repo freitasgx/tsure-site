@@ -13,11 +13,11 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lulu na Bolsa com Flores · Camiseta TSURE</title>
-<meta name="description" content="Camiseta Lulu na Bolsa com Flores (TSR-PET-37) da TSURE: baby look em algodão peruano, 96% algodão e 4% elastano, do P ao GG. R$ 79,90 ou leve 3 por R$ 69,90 cada.">
+<meta name="description" content="Camiseta Lulu na Bolsa com Flores (TSR-PET-37) da TSURE: baby look em algodão peruano, 96% algodão e 4% elastano, do PP ao EXG. R$ 79,90 ou leve 3 por R$ 69,90 cada.">
 <link rel="preload" as="image" href="img/banner-celular-1080-bb2101.webp" media="(max-width:699px)" fetchpriority="high"><link rel="preload" as="image" href="img/banner-desktop-2400-4ce3f3.webp" media="(min-width:700px)" fetchpriority="high">
 <link rel="canonical" href="https://usetsure.com.br/produto/lulu-bolsa-flores/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://usetsure.com.br/produto/lulu-bolsa-flores/">
-<meta property="og:title" content="Lulu na Bolsa com Flores · Camiseta TSURE"><meta property="og:description" content="Camiseta Lulu na Bolsa com Flores (TSR-PET-37) da TSURE: baby look em algodão peruano, 96% algodão e 4% elastano, do P ao GG. R$ 79,90 ou leve 3 por R$ 69,90 cada.">
+<meta property="og:title" content="Lulu na Bolsa com Flores · Camiseta TSURE"><meta property="og:description" content="Camiseta Lulu na Bolsa com Flores (TSR-PET-37) da TSURE: baby look em algodão peruano, 96% algodão e 4% elastano, do PP ao EXG. R$ 79,90 ou leve 3 por R$ 69,90 cada.">
 <meta property="og:image" content="https://usetsure.com.br/zoom/lulu-bolsa-flores.jpg"><meta property="og:locale" content="pt_BR">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Lato:wght@400;700&display=optional" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Lato:wght@400;700&display=optional" rel="stylesheet"></noscript>
@@ -78,6 +78,9 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
   .sizes{display:flex;flex-wrap:wrap;gap:8px}
   .size{min-width:50px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-weight:500;background:#fff}
   .size.on{border-color:var(--ink);background:var(--ink);color:#fff}
+  .guia{margin-top:10px;font-size:13px}.guia summary{cursor:pointer;text-decoration:underline;color:var(--muted)}
+  .guia table{width:100%;border-collapse:collapse;margin-top:8px;text-align:center}.guia th{background:#5f6b4c;color:#fff;font-weight:500;padding:7px 4px}
+  .guia td{padding:7px 4px;border-bottom:1px solid var(--line)}.guia tr:nth-child(even) td{background:#eef0e4}.guia small{display:block;margin-top:6px;color:var(--muted)}
   .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff}
   .qty button{width:40px;height:40px;font-size:18px}
   .qty span{min-width:28px;text-align:center;font-weight:600}
@@ -301,7 +304,8 @@ const WHATSAPP_ALT = "554791992838"; // alternativa, usada no link "Não abriu?"
 const PRICE = 79.90;
 const PRICE3 = 69.90;
 function UP(){ return cart.reduce((a,i)=>a+i.qty,0)>=3 ? PRICE3 : PRICE; }
-const SIZES = ["P","M","G","GG"];
+const SIZES = ["PP","P","M","G","GG","EXG"];
+const MEDIDAS = [["PP",56,43,"40–50"],["P",58,45,"50–55"],["M",60,47,"55–65"],["G",62,49,"65–75"],["GG",65,51,"75–85"],["EXG",66,53,"85–95"]];
 const FITS = ["Baby tee","Camiseta tradicional"];
 const DETAILS = [
   "Modelagem baby look em algodão peruano",
@@ -488,6 +492,7 @@ function openProduct(id){
         <div class="price">${brl(PRICE)}</div>
         <div><div class="label">Tamanho</div>
           <div class="sizes">${SIZES.map(s=>`<button class="size" data-s="${s}" onclick="pickSize('${s}')">${s}</button>`).join("")}</div>
+          <details class="guia"><summary>Guia de medidas</summary><table><tr><th>Tam.</th><th>Compr.</th><th>Largura</th><th>Peso ref.*</th></tr>${MEDIDAS.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]} cm</td><td>${m[2]} cm</td><td>${m[3]} kg</td></tr>`).join("")}</table><small>*Peso apenas como referência.</small></details>
         </div>
         <div><div class="label">Quantidade</div>
           <div class="qty"><button onclick="chQty(-1)">−</button><span id="mq">1</span><button onclick="chQty(1)">+</button></div>
