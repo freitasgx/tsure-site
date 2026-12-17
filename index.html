@@ -301,7 +301,8 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </header>
 
 <section class="promo" aria-label="Destaques TSURE"><div class="slides" id="slides">
-<a class="slide on" href="#filters"><picture><source media="(max-width:699px)" srcset="img/banner-combo-1-cel.webp" width="1080" height="1341"><img src="img/banner-combo-1.webp" width="2000" height="1116" fetchpriority="high" decoding="async" alt="Seu combo favorito: leve 3 ou mais por R$ 69,90 cada"></picture></a>
+<a class="slide on" href="#filters"><picture><source media="(max-width:699px)" srcset="img/banner-combo-1-cel.webp" width="1080" height="1341"><img src="img/banner-combo-1.webp" width="2000" height="929" fetchpriority="high" decoding="async" alt="Seu combo favorito: leve 3 ou mais por R$ 69,90 cada"></picture></a>
+<a class="slide" href="#lancamentos" onclick="event.preventDefault();setFilter('Lançamentos');document.getElementById('filters').scrollIntoView({behavior:'smooth'})"><picture><source media="(max-width:699px)" srcset="img/banner-aqua-splash-cel.webp" width="1080" height="1341"><img src="img/banner-aqua-splash.webp" width="2000" height="929" loading="lazy" decoding="async" alt="Lançamento 2027 Aqua Splash: explore a coleção"></picture></a>
 </div><div class="dots" id="dots"></div></section>
 
 <section class="trust" aria-label="Garantias">
@@ -428,6 +429,14 @@ const DETAILS = [
   "Produzida sob encomenda"
 ];
 const PRODUCTS = [
+{ref:"TSR-LAN-01", id:"sweet-summer", name:"Sweet Summer", cat:"Lançamentos", color:"Off White", imgs:["img/sweet-summer-0-2c0b69.webp"]},
+{ref:"TSR-LAN-02", id:"sweet-stylish", name:"Sweet Stylish", cat:"Lançamentos", color:"Off White", imgs:["img/sweet-stylish-0-86f7dd.webp"]},
+{ref:"TSR-LAN-03", id:"matcha-social-club", name:"Matcha Social Club", cat:"Lançamentos", color:"Off White", imgs:["img/matcha-social-club-0-f3a0c0.webp"]},
+{ref:"TSR-LAN-04", id:"riviera-concha", name:"Riviera Slow Days", cat:"Lançamentos", color:"Off White", imgs:["img/riviera-concha-0-7449ce.webp"]},
+{ref:"TSR-LAN-05", id:"iris-grace", name:"Íris Grace", cat:"Lançamentos", color:"Off White", imgs:["img/iris-grace-0-0532ee.webp"]},
+{ref:"TSR-LAN-06", id:"orquidea-bloom", name:"Orquídea Bloom", cat:"Lançamentos", color:"Off White", imgs:["img/orquidea-bloom-0-2c7ca9.webp"]},
+{ref:"TSR-LAN-07", id:"hibisco-perolas", name:"Hibisco & Pérolas", cat:"Lançamentos", color:"Off White", imgs:["img/hibisco-perolas-0-7fc78e.webp"]},
+{ref:"TSR-LAN-08", id:"borboleta-ever-evolving", name:"Borboleta Ever Evolving", cat:"Lançamentos", color:"Off White", imgs:["img/borboleta-ever-evolving-0-aa0a62.webp"]},
   {ref:"TSR-PET-01", id:"frenchie-paris", name:"Frenchie Parisienne", cat:"Pets", color:"Off White", imgs:["img/frenchie-paris-0-f6df8a.webp"]},
   {ref:"TSR-PET-03", id:"cocker-riviera", name:"Cocker Riviera", cat:"Pets", color:"Off White", imgs:["img/cocker-riviera-0-e90acc.webp"]},
   {ref:"TSR-PET-04", id:"dalmata-chic", name:"Dálmata Chic", cat:"Pets", color:"Off White", imgs:["img/dalmata-chic-0-2d318f.webp"]},
@@ -773,7 +782,8 @@ window.addEventListener("beforeunload",e=>{ let s=false; try{s=!!sessionStorage.
 // abrir produto pela URL /produto/<id>/
 (function(){ const m=location.pathname.match(/^\/produto\/([^\/]+)\/?$/); if(m&&PRODUCTS.some(x=>x.id===m[1])){ history.replaceState(null,"","/"); history.pushState({sheet:1},"","/produto/"+m[1]+"/"); openProduct(m[1]); } })();
 </script>
-<script>(function(){var s=[].slice.call(document.querySelectorAll('#slides .slide')),d=document.getElementById('dots'),i=0,t;if(s.length<2)return;
+<script>if(location.hash==="#lancamentos"){setTimeout(function(){setFilter("Lançamentos");document.getElementById("filters").scrollIntoView()},300)}
+(function(){var s=[].slice.call(document.querySelectorAll('#slides .slide')),d=document.getElementById('dots'),i=0,t;if(s.length<2)return;
 s.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label','Banner '+(k+1));b.onclick=function(){go(k);run()};d.appendChild(b)});
 function go(k){s[i].classList.remove('on');d.children[i].classList.remove('on');i=k;s[i].classList.add('on');d.children[i].classList.add('on')}
 function run(){clearInterval(t);t=setInterval(function(){go((i+1)%s.length)},5000)}go(0);run()})();</script>
