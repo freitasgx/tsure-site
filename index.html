@@ -301,7 +301,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 </header>
 
 <section class="promo" aria-label="Destaques TSURE"><div class="slides" id="slides">
-<a class="slide on" href="#filters"><picture><source media="(max-width:699px)" srcset="img/banner-combo-1-cel.webp" width="1080" height="1341"><img src="img/banner-combo-1.webp" width="2000" height="929" fetchpriority="high" decoding="async" alt="Seu combo favorito: leve 3 ou mais por R$ 69,90 cada"></picture></a>
+<a class="slide on" href="#filters" onclick="event.preventDefault();setFilter('Todas');document.getElementById('filters').scrollIntoView({behavior:'smooth'})"><picture><source media="(max-width:699px)" srcset="img/banner-combo-1-cel.webp" width="1080" height="1341"><img src="img/banner-combo-1.webp" width="2000" height="929" fetchpriority="high" decoding="async" alt="Seu combo favorito: leve 3 ou mais por R$ 69,90 cada"></picture></a>
 <a class="slide" href="#lancamentos" onclick="event.preventDefault();setFilter('Lançamentos');document.getElementById('filters').scrollIntoView({behavior:'smooth'})"><picture><source media="(max-width:699px)" srcset="img/banner-aqua-splash-cel.webp" width="1080" height="1341"><img src="img/banner-aqua-splash.webp" width="2000" height="929" loading="lazy" decoding="async" alt="Lançamento 2027 Aqua Splash: explore a coleção"></picture></a>
 </div><div class="dots" id="dots"></div></section>
 
