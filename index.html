@@ -5,7 +5,7 @@
 <script>addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=G-855QQ51LF4";document.head.appendChild(s)},1500)})</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-855QQ51LF4');
 function ga(ev,p){try{if(location.hostname.indexOf("usetsure")>-1){gtag('event',ev,p);mp(ev,p)}}catch(e){}}
-var MPX={view_item:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout",purchase:"Purchase",contato_whatsapp:"Contact"};function mp(ev,p){var n=MPX[ev];if(!n||!window.fbq)return;p=p||{};var it=p.items||[],d={};if(it.length){d.content_ids=it.map(function(i){return i.item_id});d.content_type="product";d.contents=it.map(function(i){return{id:i.item_id,quantity:i.quantity||1}});d.num_items=it.reduce(function(a,i){return a+(i.quantity||1)},0)}if(p.value!=null){d.value=p.value;d.currency="BRL"}fbq("track",n,d)}
+var MPX={add_to_wishlist:"AddToWishlist",view_item:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout",purchase:"Purchase",contato_whatsapp:"Contact"};function mp(ev,p){var n=MPX[ev];if(!n||!window.fbq)return;p=p||{};var it=p.items||[],d={};if(it.length){d.content_ids=it.map(function(i){return i.item_id});d.content_type="product";d.contents=it.map(function(i){return{id:i.item_id,quantity:i.quantity||1}});d.num_items=it.reduce(function(a,i){return a+(i.quantity||1)},0)}if(p.value!=null){d.value=p.value;d.currency="BRL"}fbq("track",n,d)}
 function gaItem(id,q){const p=(typeof PRODUCTS!=="undefined"&&PRODUCTS.find(x=>x.id===id))||{};return {item_id:p.ref||id,item_name:p.name,item_category:p.cat,price:79.9,quantity:q||1}}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a)return;const n=(typeof cart!=="undefined")?cart.reduce((s,i)=>s+i.qty,0):0;const v=n?+(n*UP()).toFixed(2):0,it=n?cart.map(i=>gaItem(i.id,i.qty)):[];if(n&&(a.id==="wa"||a.id==="wa2")){ga("pedido_whatsapp",{currency:"BRL",value:v,pecas:n,pedido:String(orderId||"")});ga("purchase",{transaction_id:String(orderId||Date.now()),currency:"BRL",value:v,items:it})}else ga("contato_whatsapp",{link_id:a.id||""})},true);
 </script>
@@ -33,8 +33,10 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
   header{position:sticky;top:0;z-index:20;background:rgba(246,241,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .bar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
   .logo{height:46px;width:auto;display:block}@media(max-width:699px){.logo{height:36px}}
-  .cart-btn{position:relative;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:14px}
-  .cart-btn .count{background:#fff;color:var(--ink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:600;padding:0 6px}
+  .cart-btn{position:relative;display:flex;align-items:center;gap:6px;padding:8px;border-radius:999px;background:none;color:var(--ink);font-weight:500;font-size:14px}
+  .cart-btn:hover{background:var(--accent-soft)}
+  .cart-btn .count{position:absolute;top:2px;left:24px;background:var(--caramel);color:#fff;border-radius:999px;min-width:19px;height:19px;display:grid;place-items:center;font-size:11px;font-weight:700;padding:0 5px;border:2px solid var(--bg)}
+  .cart-btn .lbl{margin-left:6px}@media(max-width:699px){.cart-btn .lbl{display:none}}
 
   .hero{max-width:1100px;margin:0 auto;padding:36px 20px 8px}
   .hero-logo{width:64px;height:auto;display:block;margin-bottom:22px}
@@ -230,27 +232,135 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 .card .price{margin-top:auto}
   .pay{font-size:13px;color:var(--muted,#6b6b6b);text-align:center;margin:2px 0 8px}
 .gal{position:relative}.soldout{position:absolute;left:0;right:0;bottom:0;background:rgba(28,28,28,.8);color:#fff;text-align:center;padding:10px 6px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;z-index:3;pointer-events:none}.card.out img,.out-img{opacity:.55}.card.out .add{background:#e6e1d8;color:#8a8379}button.primary:disabled{opacity:.5;cursor:not-allowed}
+
+  /* ===== confiança / e-commerce ===== */
+  .topbar{background:var(--accent);color:#F7F3EA;font-size:12.5px;letter-spacing:.4px;text-align:center;height:34px;overflow:hidden;position:relative}
+  .topbar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 12px;opacity:0;animation:tb 12s infinite}
+  .topbar span:nth-child(2){animation-delay:4s}.topbar span:nth-child(3){animation-delay:8s}
+  @keyframes tb{0%{opacity:0;transform:translateY(6px)}4%,30%{opacity:1;transform:none}34%,100%{opacity:0}}
+  @media(min-width:900px){.topbar{display:flex;justify-content:center;gap:42px;align-items:center}.topbar span{position:static;opacity:1;animation:none;padding:0}}
+  .trust{max-width:1100px;margin:0 auto 4px;padding:4px 20px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:800px){.trust{grid-template-columns:repeat(4,1fr);gap:16px}}
+  .trust div{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .trust svg{flex:none;color:var(--accent)}
+  .trust b{display:block;font-size:13.5px;font-weight:600}.trust small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+  .how{max-width:1100px;margin:0 auto;padding:10px 20px 40px}
+  .how h2,.reviews h2{font-family:Montserrat,sans-serif;font-weight:300;font-size:26px;text-align:center;margin-bottom:18px}
+  .how ol{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;counter-reset:s}
+  @media(min-width:800px){.how ol{grid-template-columns:repeat(4,1fr)}}
+  .how li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;counter-increment:s;font-size:13.5px;color:var(--muted);line-height:1.45}
+  .how li:before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-bottom:8px}
+  .how li b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+  .reviews{max-width:1100px;margin:0 auto;padding:0 20px 40px}
+  .reviews .rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .reviews .rv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;line-height:1.5;color:var(--muted)}
+  .reviews .rv .st{color:var(--caramel);letter-spacing:2px;margin-bottom:6px}.reviews .rv b{display:block;color:var(--ink);margin-top:8px;font-size:13px}
+  .ph{background:#FFF3C4;color:#6b5200;border-radius:4px;padding:0 4px;font-size:.92em}
+  footer.site{text-align:left;padding:36px 20px 120px;border-top:1px solid var(--line);background:var(--card)}
+  .ft{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:26px}
+  @media(min-width:800px){.ft{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+  .ft h4{font-family:Montserrat,sans-serif;font-weight:500;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+  .ft a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}.ft a:hover{color:var(--ink);text-decoration:underline}
+  .ft p{line-height:1.6}
+  .ft .social{justify-content:flex-start}
+  .pays{display:flex;flex-wrap:wrap;gap:6px}.pays span{border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;background:#fff}
+  .secure{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;color:var(--accent)}
+  .legal{max-width:1100px;margin:26px auto 0;padding-top:16px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;text-align:center}
+  .wa-float{position:fixed;right:18px;bottom:22px;z-index:31;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  .wa-float svg{width:28px;height:28px}
+  @media(max-width:699px){.wa-float{bottom:86px;width:50px;height:50px}}
+  .cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;background:var(--ink);color:#F7F3EA;border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.45;display:none;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .cookie.show{display:flex}.cookie a{color:#fff}.cookie button{flex:none;background:#F7F3EA;color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:600;font-size:13px}
+  .acc{border-top:1px solid var(--line)}.acc:last-of-type{border-bottom:1px solid var(--line)}
+  .acc summary{list-style:none;cursor:pointer;padding:13px 0;font-weight:600;font-size:14px;display:flex;justify-content:space-between}
+  .acc summary::-webkit-details-marker{display:none}.acc summary:after{content:"+";font-weight:400;font-size:18px;line-height:1}.acc[open] summary:after{content:"–"}
+  .acc .in{padding:0 0 14px;font-size:14px;color:var(--muted);line-height:1.6}.acc .in li{margin-left:18px}
+  .rel h4{font-family:Montserrat,sans-serif;font-weight:400;font-size:17px;margin:6px 0 10px}
+  .rel .rl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .rel button{text-align:left;font-size:12px;line-height:1.25}.rel img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;margin-bottom:4px;background:var(--line)}
+  .pm-trust{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);background:var(--accent-soft);border-radius:12px;padding:12px}
+  .pm-trust div{display:flex;gap:8px;align-items:center}.pm-trust svg{width:18px;height:18px;color:var(--accent);flex:none}
+  .fav{position:absolute;top:8px;right:8px;z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(255,253,248,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:transform .15s}
+  .fav svg{fill:none;stroke:var(--ink);stroke-width:1.7}.fav.on svg{fill:#C0504D;stroke:#C0504D}.fav:active{transform:scale(.88)}
+  .fav.big{position:static;flex:none;width:42px;height:42px;border:1px solid var(--line);box-shadow:none}.fav.big svg{width:22px;height:22px}
 </style>
 <script>window.ZV={"dogue-dachshund-rosa":"fb848ea2","dogue-dachshund-marrom":"09301b8f","urso-boina":"5311a2cb","meow-varsity":"3fb46951","border-listras":"028ee10d","dogue-poodle-boina":"4a29d76c","california":"ab1b0551","dalmata-chic":"1eda3cbc","gucci-dog":"edb95b32","dogue-frenchie-verde":"d0c79619","urso-style":"27a981fa","brooklyn":"e43edf71","salsicha-passeio":"bb05250c","costa-amalfitana2":"c8e5a95a","capri-aragosta":"aeeb890d","golden-coracoes":"9d980718","gato-cafe":"08228f9c","soleil-sea":"53f6c859","dolce-amalfitana":"55044d76","lulu-bolsa-flores":"daa8c050","urso-summer-vibes":"397d1fbb","fashion-icon":"354d3bdd","dogue-lulu-lenco":"14ee412d","dolce-vita":"29951b15","dalmata-boina":"ca7ac5f5","salsicha-sun":"fc1a9b85","border-flores":"a9e1d1dc","ovelha-encontrada":"b6adf47f","brooklyn-1898":"b610ccc0","pastor-flores":"03ffad89","ganso-limoes":"41161cd2","chihuahua-gravata-poa":"0e4eec2c","little-miss-chic-navy":"bc2ed79d","ny-east-coast":"a5739154","yeshua":"d208c134","cowgirl-folga":"f2a83c6f","golden-hnp":"54bbd1d3","frenchie-paris":"fc9e8ee7","poodle-coracoes":"4d2d9ccd","dogue-shihtzu":"32b47c98","god-is-good":"1d17516c","urso-adventure2":"dc3375ee","jesus-caminho":"64749356","ciao-bella":"026882b9","golden-miss-sunshine":"170e8c8c","dalmata-boina-1":"4a2969cd","jesus-amor":"f0f125d0","urso-weekend":"c3aab062","golden-renda":"875a5ca4","little-miss-chic-rosa":"e7f426fc","mr-iconic-beagle":"4c6e4ce9","glow-yorkie":"d33614dc","urso-blazer":"1d81a12f","pastor-laranjas":"2bdb8970","country-cavalo":"19f6dbb0","ny-extraordinary":"c1cc817a","adocats":"ee218369","gucci-cat":"401b8649","cowgirl-ester-1":"39d091fa","little-diva-chihuahua":"23abafb0","the-beagles":"9dbc9b8b","dogue-lulu-bolsa":"ec83dae8","dogue-border":"c5010932","dogue-ny":"df28d2c8","new-york":"c1fb1cb2","cristo-vive":"b9b9b2ff","urso-outfit":"23080760","glow-poodle":"15d3e5de","yeshua-flores":"2968e759","salsicha-vespa":"6db3045c","texas-cowgirl-1":"f2089650","salsicha-iconic":"71f83c08","amalfi":"40a19b42","cowgirl-ester":"e204c291","a-ele-toda-gloria":"9c24f986","gucci-dog-caramelo":"8f0714c9","dogue-salsicha":"d4e48d92","urso-summer2":"c98cb724","cocker-riviera":"90955dc7","gelato":"1b3d98a4","cat-chic":"7bd38f7d","riviera-girl":"867432e1","dogue-golden":"a01266f4","meow-marinheiro":"db659754","urso-lovely":"f054389e","iconic-beagle":"a9f9410b","dolce-club":"1f4bf5d2","citrus":"f01636aa","country-gata":"393fb6d7","texas-cowgirl":"423c4228","chihuahua-poa":"cab5bdd6","dogue-frenchie-limao":"c25bd410"}</script></head>
 <body>
 
+<div class="topbar" role="note"><span>Leve 3 ou mais por R$ 69,90 cada</span><span>Pagamento por Pix ou cartão de crédito</span><span>Troca e devolução em até 7 dias</span></div>
 <header>
   <div class="bar">
     <img class="logo" src="img/logo-095b26.webp" width="400" height="181" fetchpriority="high" alt="TSURE">
     <button class="cart-btn" onclick="openCart()" aria-label="Abrir sacola">
-      Sacola <span class="count" id="count">0</span>
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg>
+      <span class="count" id="count">0</span><span class="lbl">Sacola</span>
     </button>
   </div>
 </header>
 
 <section class="promo" aria-label="Promoção de lançamento"><picture><source media="(max-width:699px)" srcset="img/banner-celular-1080-bb2101.webp" width="1080" height="1341"><img src="img/banner-desktop-2400-4ce3f3.webp" width="2400" height="1339" fetchpriority="high" decoding="async" alt="Preço especial de lançamento: R$ 79,90 cada ou R$ 69,90 cada levando 3 ou mais"></picture></section>
 
+<section class="trust" aria-label="Garantias">
+  <div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span><b>Pix ou cartão</b><small>Pagamento combinado no WhatsApp</small></span></div>
+  <div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span><b>Envio para todo o Brasil</b><small>Com código de rastreio</small></span></div>
+  <div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg><span><b>Troca e devolução</b><small>Em até 7 dias após o recebimento</small></span></div>
+  <div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg><span><b>Atendimento humano</b><small>Fale com a gente no WhatsApp</small></span></div>
+</section>
 <nav class="filters" id="filters"></nav>
 <div class="shop">
   <aside class="side" id="side" aria-label="Filtros"></aside>
   <main class="grid" id="grid"></main>
 </div>
-<footer><img src="img/logo-rodape-56dd5f.webp" width="56" height="34" loading="lazy" alt="" style="width:56px;opacity:.9;margin-bottom:10px"><div style="font-family:Montserrat,sans-serif;letter-spacing:4px;font-weight:500;color:var(--ink)">T S U R E</div><div style="margin-top:6px">Para todas as suas versões.</div><div class="social"><a href="https://www.instagram.com/usetsure" target="_blank" rel="noopener" aria-label="Instagram @usetsure"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@usetsure" target="_blank" rel="noopener" aria-label="TikTok @usetsure"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.1a7.4 7.4 0 0 1-4-1.2v6.3c0 3.2-2.6 5.8-5.8 5.8S5 18.4 5 15.2s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 1 0 1.7 2.5V3h3.2z"/></svg></a></div><div style="font-size:12px;margin-top:6px">@usetsure</div></footer>
+<section class="how" id="como-comprar" aria-label="Como comprar">
+  <h2>Como comprar</h2>
+  <ol>
+    <li><b>Monte sua sacola</b>Escolha as estampas e os tamanhos. Levando 3 ou mais, cada uma sai por R$ 69,90.</li>
+    <li><b>Envie pelo WhatsApp</b>Seu pedido chega pronto para a nossa equipe, sem precisar digitar nada.</li>
+    <li><b>Pague com segurança</b>Confirmamos tudo e você paga por Pix ou cartão de crédito, pelo link seguro da InfinitePay.</li>
+    <li><b>Receba em casa</b>Produzimos sua peça e enviamos com código de rastreio.</li>
+  </ol>
+</section>
+<!-- AVALIACOES: reativar com depoimentos reais
+<section class="reviews" aria-label="Avaliações">
+  <h2>Quem já usa TSURE</h2>
+  <div class="rv-grid">
+    <div class="rv"><div class="st">★★★★★</div><span class="ph">[depoimento real de cliente]</span><b>Nome · Cidade</b></div>
+    <div class="rv"><div class="st">★★★★★</div><span class="ph">[depoimento real de cliente]</span><b>Nome · Cidade</b></div>
+    <div class="rv"><div class="st">★★★★★</div><span class="ph">[depoimento real de cliente]</span><b>Nome · Cidade</b></div>
+  </div>
+</section>
+-->
+<footer class="site">
+  <div class="ft">
+    <div>
+      <img src="img/logo-rodape-56dd5f.webp" width="56" height="34" loading="lazy" alt="" style="width:56px;opacity:.9;margin-bottom:8px">
+      <div style="font-family:Montserrat,sans-serif;letter-spacing:4px;font-weight:500;color:var(--ink)">T S U R E</div>
+      <p style="margin-top:6px">Para todas as suas versões. Camisetas baby look em algodão peruano, estampadas em DTF Têxtil. Feita em Blumenau/SC.</p>
+      <div class="social"><a href="https://www.instagram.com/usetsure" target="_blank" rel="noopener" aria-label="Instagram @usetsure"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@usetsure" target="_blank" rel="noopener" aria-label="TikTok @usetsure"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.1a7.4 7.4 0 0 1-4-1.2v6.3c0 3.2-2.6 5.8-5.8 5.8S5 18.4 5 15.2s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 1 0 1.7 2.5V3h3.2z"/></svg></a></div>
+    </div>
+    <div>
+      <h4>Atendimento</h4>
+      <a href="https://wa.me/554791992838" target="_blank" rel="noopener">WhatsApp (47) 99199-2838</a>
+            <p>Segunda a sexta, em horário comercial</p>
+    </div>
+    <div>
+      <h4>Institucional</h4>
+      <a href="#como-comprar">Como comprar</a>
+      <a href="/trocas/">Trocas e devoluções</a>
+      <a href="/envio/">Envio e prazos</a>
+      <a href="/privacidade/">Política de privacidade</a>
+      <a href="/tamanhos/">Guia de tamanhos</a>
+    </div>
+    <div>
+      <h4>Pagamento</h4>
+      <div class="pays"><span>Pix</span><span>Visa</span><span>Mastercard</span><span>Elo</span><span>American Express</span></div><p style="font-size:12px;margin-top:8px">Cartão de crédito via link seguro da InfinitePay</p>
+      <div class="secure"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Site seguro · conexão protegida</div>
+    </div>
+  </div>
+  <div class="legal">TSURE Camisetas Estampadas em DTF Têxtil · Blumenau/SC<br>© 2026 TSURE. Todos os direitos reservados.</div>
+</footer>
+<a class="wa-float" href="https://wa.me/554791992838?text=Oi!%20Vim%20pelo%20site%20da%20TSURE" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" onclick="ga('contato_whatsapp',{origem:'botao_flutuante'})"><svg  viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+<div class="cookie" id="cookie" role="dialog" aria-label="Aviso de cookies"><span>Usamos cookies para melhorar sua experiência e medir nossos anúncios. Saiba mais na <a href="/privacidade/">Política de privacidade</a>.</span><button onclick="try{localStorage.setItem('tsure_ck','1')}catch(e){};this.parentNode.classList.remove('show')">Entendi</button></div>
 
 <div class="float" id="float"><button class="primary" onclick="openCart()" id="floatBtn"></button></div>
 
@@ -309,6 +419,7 @@ const FITS = ["Baby tee","Camiseta tradicional"];
 const DETAILS = [
   "Modelagem baby look em algodão peruano",
   "Composição: 96% algodão e 4% elastano",
+  "Estampa em DTF Têxtil",
   "Consulte a disponibilidade de cores: off white, amarelo manteiga, azul claro, rosa claro e preto",
   "Produzida sob encomenda"
 ];
@@ -413,6 +524,13 @@ let cart = [];
 try { cart = JSON.parse(localStorage.getItem("tsure_cart_v2")||"[]"); } catch(e){}
 const save = () => { try{ localStorage.setItem("tsure_cart_v2",JSON.stringify(cart)); }catch(e){} };
 let filter = "Todas";
+let FAV=new Set(); try{FAV=new Set(JSON.parse(localStorage.getItem("tsure_fav")||"[]"))}catch(e){}
+const HEART='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+function favBtn(id,big){return `<span class="fav${FAV.has(id)?" on":""}${big?" big":""}" data-fav="${id}" role="button" tabindex="0" aria-label="Marcar como favorita" aria-pressed="${FAV.has(id)}" onclick="event.stopPropagation();toggleFav('${id}')">${HEART}</span>`}
+function toggleFav(id){ const on=!FAV.has(id); on?FAV.add(id):FAV.delete(id); try{localStorage.setItem("tsure_fav",JSON.stringify([...FAV]))}catch(e){}
+  document.querySelectorAll('[data-fav="'+id+'"]').forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  if(on){ ga("add_to_wishlist",{currency:"BRL",value:79.9,items:[gaItem(id)]}); toast("Adicionada às favoritas ♥"); }
+  renderFilters(); if(filter==="Favoritas") renderGrid(); }
 
 const BREED={"dalmata-boina":"Outros","frenchie-paris":"Buldogue Francês","dogue-ny":"Buldogue Francês","dogue-frenchie-limao":"Buldogue Francês",
 "cocker-riviera":"Cocker Spaniel","dalmata-chic":"Dálmata",
@@ -425,7 +543,7 @@ const BREED={"dalmata-boina":"Outros","frenchie-paris":"Buldogue Francês","dogu
 "dogue-lulu-bolsa":"Lulu da Pomerânia","little-miss-chic-navy":"Lulu da Pomerânia","little-miss-chic-rosa":"Lulu da Pomerânia","dogue-lulu-lenco":"Lulu da Pomerânia","dogue-frenchie-verde":"Buldogue Francês","little-diva-chihuahua":"Chihuahua","chihuahua-poa":"Chihuahua","pastor-flores":"Pastor Alemão","pastor-laranjas":"Pastor Alemão","dogue-poodle-boina":"Poodle","poodle-coracoes":"Poodle","iconic-beagle":"Beagle","the-beagles":"Beagle","mr-iconic-beagle":"Beagle","cat-chic":"Gato","gucci-cat":"Gato","lulu-bolsa-flores":"Lulu da Pomerânia","meow-varsity":"Gato","meow-marinheiro":"Gato"};
 let subSel=new Set();
 function BR(id){ const b=BREED[id]; if(!b) return undefined; return PRODUCTS.filter(p=>BREED[p.id]===b).length>1 ? b : "Outros"; }
-function visible(){ return PRODUCTS.filter(p=>(filter==="Todas"||p.cat===filter) && (!subSel.size || subSel.has(BR(p.id)))).sort((a,b)=>a.out-b.out); }
+function visible(){ return PRODUCTS.filter(p=>(filter==="Todas"||(filter==="Favoritas"?FAV.has(p.id):p.cat===filter)) && (!subSel.size || subSel.has(BR(p.id)))).sort((a,b)=>a.out-b.out); }
 function renderSide(){
   const cats=["Todas",...new Set(PRODUCTS.map(p=>p.cat))];
   const cnt=c=>c==="Todas"?PRODUCTS.length:PRODUCTS.filter(p=>p.cat===c).length;
@@ -451,7 +569,7 @@ function renderFilters(){
   const cats = ["Todas", ...new Set(PRODUCTS.map(p=>p.cat))];
   const cnt = c => c==="Todas" ? PRODUCTS.length : PRODUCTS.filter(p=>p.cat===c).length;
   const nf=subSel.size;
-  $("filters").innerHTML = `<button class="chip fbtn" onclick="openSide()">Filtrar${nf?`<span class="cn">${nf}</span>`:""}</button>` + cats.map(c=>`<button class="chip ${c===filter?'on':''}" data-c="${c}" onclick="setFilter('${c}')" aria-pressed="${c===filter}">${c}<span class="cn">${cnt(c)}</span></button>`).join("");
+  $("filters").innerHTML = `<button class="chip fbtn" onclick="openSide()">Filtrar${nf?`<span class="cn">${nf}</span>`:""}</button>` + (FAV.size||filter==="Favoritas"?`<button class="chip ${filter==="Favoritas"?'on':''}" onclick="setFilter('Favoritas')">♥ Favoritas<span class="cn">${FAV.size}</span></button>`:"") + cats.map(c=>`<button class="chip ${c===filter?'on':''}" data-c="${c}" onclick="setFilter('${c}')" aria-pressed="${c===filter}">${c}<span class="cn">${cnt(c)}</span></button>`).join("");
   const on=$("filters").querySelector(".chip.on");
   const fb=$("filters"); if(on) fb.scrollTo({left: on.offsetLeft - (fb.clientWidth-on.offsetWidth)/2, behavior:"smooth"});
 }
@@ -466,7 +584,7 @@ function renderGrid(){
   if(!list.length){ $("grid").innerHTML=`<div class="empty" style="grid-column:1/-1">Nenhuma estampa com esse filtro.<br><button class="ghost" style="width:auto;margin-top:12px" onclick="clearFilters()">Limpar filtros</button></div>`; return; }
   $("grid").innerHTML = list.map((p,i)=>`
     <button class="card${p.out?" out":""}" onclick="openProduct('${p.id}')">
-      <div class="gal"><img src="${p.img}" srcset="${p.img.replace('.webp','-sm.webp')} 320w, ${p.img} 560w" sizes="(max-width:699px) 48vw, 360px" alt="Camiseta ${p.name}" width="560" height="700" loading="lazy" decoding="async">${p.back?`<span class="badge">Frente e costas</span>`:(p.imgs.length>1?`<span class="badge">${p.imgs.length} fotos</span>`:"")}${p.color!=="Off White"?`<span class="badge dark">${p.color}</span>`:""}${p.out?`<span class="soldout">Sem estoque</span>`:""}</div>
+      <div class="gal">${favBtn(p.id)}<img src="${p.img}" srcset="${p.img.replace('.webp','-sm.webp')} 320w, ${p.img} 560w" sizes="(max-width:699px) 48vw, 360px" alt="Camiseta ${p.name}" width="560" height="700" loading="lazy" decoding="async">${p.back?`<span class="badge">Frente e costas</span>`:(p.imgs.length>1?`<span class="badge">${p.imgs.length} fotos</span>`:"")}${p.color!=="Off White"?`<span class="badge dark">${p.color}</span>`:""}${p.out?`<span class="soldout">Sem estoque</span>`:""}</div>
       <div class="info">
         <span class="tag">${p.ref} · ${p.cat}</span>
         <h3>${p.name}</h3>
@@ -477,6 +595,7 @@ function renderGrid(){
 }
 
 let sel = {id:null,size:null,qty:1};
+function related(p){ const r=PRODUCTS.filter(x=>x.id!==p.id&&!x.out&&x.cat===p.cat).slice(0,4); if(r.length<4) r.push(...PRODUCTS.filter(x=>x.id!==p.id&&!x.out&&x.cat!==p.cat&&!r.includes(x)).slice(0,4-r.length)); return `<div class="rel"><h4>Você também vai gostar</h4><div class="rl">${r.map(x=>`<button onclick="openProduct('${x.id}');document.getElementById('modal').scrollTop=0"><img src="${x.img.replace('.webp','-sm.webp')}" alt="" loading="lazy">${x.name}</button>`).join("")}</div></div>`; }
 function openProduct(id){
   const p = PRODUCTS.find(x=>x.id===id);
   sel = {id, fit:null, size:null, qty:1, color:p.colors?p.colors[0]:null}; curImg=0;
@@ -487,7 +606,7 @@ function openProduct(id){
         ${p.imgs.length>1?`<div class="thumbs">${p.imgs.map((s,k)=>`<button class="${k?'':'on'}" onclick="pickImg(this,${k})"><img src="${s}" alt=""></button>`).join("")}</div><div class="badge">${p.imgs.length} fotos</div>`:""}
       </div>
       <div class="body">
-        <div><div class="label">Ref. ${p.ref}</div><h2>${p.name}</h2></div>
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><div class="label">Ref. ${p.ref}</div><h2>${p.name}</h2></div>${favBtn(p.id,1)}</div>
         <div class="price">${brl(PRICE)}</div>
         <div><div class="label">Tamanho</div>
           <div class="sizes">${SIZES.map(s=>`<button class="size" data-s="${s}" onclick="pickSize('${s}')">${s}</button>`).join("")}</div>
@@ -498,7 +617,10 @@ function openProduct(id){
         </div>
         <div class="hint" id="hint"></div>
         <button class="primary" onclick="addToCart()"${p.out?" disabled":""}>${p.out?"Sem estoque no momento":"Adicionar à sacola"}</button>
-        <ul class="details">${DETAILS.map(d=>`<li>${d}</li>`).join("")}</ul>
+        <div class="pm-trust"><div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span>Envio com rastreio para todo o Brasil</span></div><div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg><span>Troca e devolução em até 7 dias</span></div><div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span>Pix ou cartão de crédito</span></div></div>
+        <div><details class="acc" open><summary>Detalhes</summary><div class="in"><ul>${DETAILS.map(d=>`<li>${d}</li>`).join("")}</ul></div></details>
+        <details class="acc"><summary>Entrega e trocas</summary><div class="in">Peça despachada com código de rastreio. Quer uma estampa que não está no catálogo? Personalizamos do zero, com produção em até 5 dias. <a href="/envio/" style="color:inherit">Ver envio e prazos</a><br>Troca ou devolução em até 7 dias após o recebimento. <a href="/trocas/" style="color:inherit">Ver política</a></div></details></div>
+        ${related(p)}
       </div>
     </div>`;
   document.title=p.name+" · Camiseta TSURE"; show("modal"); /*URLPROD*/ try{ const u="/produto/"+id+"/"; if(location.pathname!==u) history.replaceState({sheet:1,p:id},"",u); }catch(e){} ga("view_item",{currency:"BRL",items:[gaItem(id)]});
@@ -596,6 +718,7 @@ function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show
 
 (function(){ const hd=document.querySelector("header"); const set=()=>document.documentElement.style.setProperty("--hh",(hd?hd.offsetHeight:64)+"px"); set(); window.addEventListener("resize",set); })();
 renderFilters(); renderGrid(); renderSide(); renderCart();
+try{ if(!localStorage.getItem("tsure_ck")) setTimeout(()=>$("cookie").classList.add("show"),1200); }catch(e){}
 
 /* lupa / zoom da estampa */
 let Z={s:1,x:0,y:0,base:1,w:0,h:0};
